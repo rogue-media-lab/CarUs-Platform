@@ -11,3 +11,1238 @@ Using vips to process variants requires the libvips library. Please install libv
   [1m[35m (118.9ms)[0m  [1m[35mCREATE DATABASE "carus_platform_test" ENCODING = 'unicode' /*application='CarusApp'*/[0m
 Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
   [1m[35m (35.4ms)[0m  [1m[34mselect version() /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='CarusApp'*/[0m
+  [1m[35m (765.1ms)[0m  [1m[35mDROP DATABASE IF EXISTS "carus_platform_development" /*application='CarusApp'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='CarusApp'*/[0m
+  [1m[35m (72.8ms)[0m  [1m[35mDROP DATABASE IF EXISTS "carus_platform_test" /*application='CarusApp'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='CarusApp'*/[0m
+  [1m[35m (105.8ms)[0m  [1m[35mCREATE DATABASE "carus_platform_development" ENCODING = 'unicode' /*application='CarusApp'*/[0m
+  [1m[35mSQL (2.4ms)[0m  [1m[35mSET search_path TO public /*application='CarusApp'*/[0m
+  [1m[35m (122.6ms)[0m  [1m[35mCREATE DATABASE "carus_platform_test" ENCODING = 'unicode' /*application='CarusApp'*/[0m
+  [1m[35mSQL (28.1ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='CarusApp'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "action_text_rich_texts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (12.2ms)[0m  [1m[35mCREATE TABLE "action_text_rich_texts" ("id" bigserial primary key, "name" character varying NOT NULL, "body" text, "record_type" character varying NOT NULL, "record_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_action_text_rich_texts_uniqueness" ON "action_text_rich_texts" ("record_type", "record_id", "name") /*application='CarusApp'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_attachments" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.8ms)[0m  [1m[35mCREATE TABLE "active_storage_attachments" ("id" bigserial primary key, "name" character varying NOT NULL, "record_type" character varying NOT NULL, "record_id" bigint NOT NULL, "blob_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE INDEX "index_active_storage_attachments_on_blob_id" ON "active_storage_attachments" ("blob_id") /*application='CarusApp'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_attachments_uniqueness" ON "active_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_blobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.2ms)[0m  [1m[35mCREATE TABLE "active_storage_blobs" ("id" bigserial primary key, "key" character varying NOT NULL, "filename" character varying NOT NULL, "content_type" character varying, "metadata" text, "service_name" character varying NOT NULL, "byte_size" bigint NOT NULL, "checksum" character varying, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_blobs_on_key" ON "active_storage_blobs" ("key") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_variant_records" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.6ms)[0m  [1m[35mCREATE TABLE "active_storage_variant_records" ("id" bigserial primary key, "blob_id" bigint NOT NULL, "variation_digest" character varying NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_variant_records_uniqueness" ON "active_storage_variant_records" ("blob_id", "variation_digest") /*application='CarusApp'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_owners" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.6ms)[0m  [1m[35mCREATE TABLE "car_owners" ("id" bigserial primary key, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "reset_password_token" character varying, "reset_password_sent_at" timestamp(6), "remember_created_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "shop_id" bigint, "first_name" character varying, "last_name" character varying, "address" character varying, "work_address" character varying, "occupation" character varying, "work_days" character varying, "commute_type" character varying, "onboarding_step" character varying, "onboarding_completed" boolean, "onboarding_messages" jsonb) /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_owners_on_email" ON "car_owners" ("email") /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_owners_on_reset_password_token" ON "car_owners" ("reset_password_token") /*application='CarusApp'*/[0m
+  [1m[35m (6.3ms)[0m  [1m[35mCREATE INDEX "index_car_owners_on_shop_id" ON "car_owners" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_booking_requests" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (11.0ms)[0m  [1m[35mCREATE TABLE "car_us_booking_requests" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "service_type" character varying, "preferred_date" date, "preferred_time" character varying, "notes" text, "status" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "service_types" text, "technician_id" bigint, "shop_notified_at" timestamp(6), "flash_alert_id" integer) /*application='CarusApp'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mCREATE INDEX "index_car_us_booking_requests_on_technician_id" ON "car_us_booking_requests" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_car_us_booking_requests_on_vehicle_id" ON "car_us_booking_requests" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_concerns" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.6ms)[0m  [1m[35mCREATE TABLE "car_us_concerns" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "title" character varying, "description" text, "severity" character varying, "flagged_by" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE INDEX "index_car_us_concerns_on_vehicle_id" ON "car_us_concerns" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_conversations" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.8ms)[0m  [1m[35mCREATE TABLE "car_us_conversations" ("id" bigserial primary key, "technician_id" bigint NOT NULL, "vehicle_id" bigint, "title" character varying, "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE INDEX "index_car_us_conversations_on_technician_id" ON "car_us_conversations" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mCREATE INDEX "index_car_us_conversations_on_vehicle_id" ON "car_us_conversations" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_coupons" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.4ms)[0m  [1m[35mCREATE TABLE "car_us_coupons" ("id" bigserial primary key, "shop_id" bigint, "code" character varying, "barcode" character varying, "description" text, "expires_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_coupons_on_shop_id" ON "car_us_coupons" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_flash_alerts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.4ms)[0m  [1m[35mCREATE TABLE "car_us_flash_alerts" ("id" bigserial primary key, "shop_id" bigint NOT NULL, "technician_id" bigint NOT NULL, "title" character varying, "description" text, "discount_percentage" integer, "duration_hours" integer, "code" character varying, "expires_at" timestamp(6), "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_flash_alerts_on_shop_id" ON "car_us_flash_alerts" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_car_us_flash_alerts_on_technician_id" ON "car_us_flash_alerts" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_job_parts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.9ms)[0m  [1m[35mCREATE TABLE "car_us_job_parts" ("id" bigserial primary key, "service_job_id" bigint NOT NULL, "name" character varying NOT NULL, "quantity" decimal(6,2) DEFAULT 1.0, "cost" decimal(8,2), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE INDEX "index_car_us_job_parts_on_service_job_id" ON "car_us_job_parts" ("service_job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_labor_times" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.9ms)[0m  [1m[35mCREATE TABLE "car_us_labor_times" ("id" bigserial primary key, "service" character varying NOT NULL, "category" character varying, "hours" decimal NOT NULL, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "make" character varying, "model" character varying, "year_start" integer, "year_end" integer, "engine_size" character varying, "generation" character varying) /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_labor_times_on_make_and_model" ON "car_us_labor_times" ("make", "model") /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_labor_times_on_service_and_vehicle" ON "car_us_labor_times" ("service", "make", "model", "year_start", "year_end") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_messages" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.0ms)[0m  [1m[35mCREATE TABLE "car_us_messages" ("id" bigserial primary key, "conversation_id" bigint NOT NULL, "role" character varying DEFAULT 'tech' NOT NULL, "content" text, "metadata" jsonb, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.6ms)[0m  [1m[35mCREATE INDEX "index_car_us_messages_on_conversation_id" ON "car_us_messages" ("conversation_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_notifications" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.7ms)[0m  [1m[35mCREATE TABLE "car_us_notifications" ("id" bigserial primary key, "car_owner_id" bigint NOT NULL, "title" character varying, "body" text, "read" boolean, "category" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_car_us_notifications_on_car_owner_id" ON "car_us_notifications" ("car_owner_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_part_cross_references" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.1ms)[0m  [1m[35mCREATE TABLE "car_us_part_cross_references" ("id" bigserial primary key, "oem_number" character varying NOT NULL, "brand" character varying NOT NULL, "brand_number" character varying NOT NULL, "part_category" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "idx_cross_refs_on_oem_and_brand" ON "car_us_part_cross_references" ("oem_number", "brand") /*application='CarusApp'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_redemptions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (33.9ms)[0m  [1m[35mCREATE TABLE "car_us_redemptions" ("id" bigserial primary key, "redeemable_type" character varying NOT NULL, "redeemable_id" bigint NOT NULL, "car_owner_id" bigint NOT NULL, "shop_id" bigint NOT NULL, "technician_id" bigint, "redeemed_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (7.9ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_car_owner_id" ON "car_us_redemptions" ("car_owner_id") /*application='CarusApp'*/[0m
+  [1m[35m (49.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_redeemable" ON "car_us_redemptions" ("redeemable_type", "redeemable_id") /*application='CarusApp'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_shop_id" ON "car_us_redemptions" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_technician_id" ON "car_us_redemptions" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_service_jobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.8ms)[0m  [1m[35mCREATE TABLE "car_us_service_jobs" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "technician_id" bigint NOT NULL, "description" character varying NOT NULL, "book_hours" decimal(4,2), "status" character varying DEFAULT 'open' NOT NULL, "notes" text, "completed_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_jobs_on_technician_id" ON "car_us_service_jobs" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_jobs_on_vehicle_id" ON "car_us_service_jobs" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_service_parts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (12.4ms)[0m  [1m[35mCREATE TABLE "car_us_service_parts" ("id" bigserial primary key, "service" character varying NOT NULL, "part_name" character varying NOT NULL, "part_number" character varying, "oem_number" character varying, "brand" character varying, "position" character varying, "quantity" decimal(6,2) DEFAULT 1.0, "unit_cost" decimal(8,2), "supplier" character varying, "source" character varying, "confidence" character varying DEFAULT 'single_source', "verified_on_vehicle" boolean DEFAULT FALSE NOT NULL, "notes" text, "make" character varying, "model" character varying, "year_start" integer, "year_end" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_parts_on_make_and_model" ON "car_us_service_parts" ("make", "model") /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_service_parts_on_service_and_vehicle" ON "car_us_service_parts" ("service", "part_name", "make", "model", "year_start", "year_end") /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_parts_on_service" ON "car_us_service_parts" ("service") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_service_records" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.2ms)[0m  [1m[35mCREATE TABLE "car_us_service_records" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "service_date" date, "mileage" integer, "description" text, "technician_name" character varying, "cost" decimal, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_records_on_vehicle_id" ON "car_us_service_records" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_services" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mCREATE TABLE "car_us_services" ("id" bigserial primary key, "shop_id" bigint NOT NULL, "name" character varying, "description" text, "price" decimal, "duration_minutes" integer, "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_services_on_shop_id" ON "car_us_services" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_shop_parts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.4ms)[0m  [1m[35mCREATE TABLE "car_us_shop_parts" ("id" bigserial primary key, "shop_id" bigint NOT NULL, "vehicle_template_id" bigint, "part_category" character varying NOT NULL, "oem_number" character varying, "shop_number" character varying NOT NULL, "brand" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "idx_shop_parts_on_shop_template_category" ON "car_us_shop_parts" ("shop_id", "vehicle_template_id", "part_category") /*application='CarusApp'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE INDEX "index_car_us_shop_parts_on_shop_id" ON "car_us_shop_parts" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_car_us_shop_parts_on_vehicle_template_id" ON "car_us_shop_parts" ("vehicle_template_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_shops" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.5ms)[0m  [1m[35mCREATE TABLE "car_us_shops" ("id" bigserial primary key, "name" character varying, "slug" character varying, "address" character varying, "phone" character varying, "email" character varying, "website" character varying, "description" text, "active" boolean, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "settings" jsonb DEFAULT '{}', "auto_update_parts" boolean DEFAULT FALSE NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_torque_specs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.3ms)[0m  [1m[35mCREATE TABLE "car_us_torque_specs" ("id" bigserial primary key, "component" character varying NOT NULL, "fastener" character varying NOT NULL, "value" decimal(8,2) NOT NULL, "unit" character varying DEFAULT 'ft-lb' NOT NULL, "applies_to" character varying, "source" character varying, "confidence" character varying DEFAULT 'single_source', "verified_on_vehicle" boolean DEFAULT FALSE NOT NULL, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (7.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_torque_specs_on_component_and_fastener" ON "car_us_torque_specs" ("component", "fastener") /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_torque_specs_on_component" ON "car_us_torque_specs" ("component") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_vehicle_templates" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (11.9ms)[0m  [1m[35mCREATE TABLE "car_us_vehicle_templates" ("id" bigserial primary key, "make" character varying NOT NULL, "model" character varying NOT NULL, "year" integer NOT NULL, "engine_size" character varying, "trim" character varying, "oil_weight" character varying, "oil_capacity_qts" decimal(4,1), "coolant_type" character varying, "transmission_fluid_spec" character varying, "brake_fluid_spec" character varying, "oil_filter_oem" character varying, "cabin_air_filter_oem" character varying, "engine_air_filter_oem" character varying, "drain_plug_torque_ft_lbs" integer, "spark_plug_spec" character varying, "tire_size" character varying, "tire_pressure_f" integer, "tire_pressure_r" integer, "ai_difficulty_notes" text, "ai_suggestions" jsonb, "source" character varying DEFAULT 'ai_generated' NOT NULL, "verified_by_shop_id" bigint, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "idx_vehicle_templates_on_make_model_year_engine" ON "car_us_vehicle_templates" ("make", "model", "year", "engine_size") /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_vehicle_templates_on_verified_by_shop_id" ON "car_us_vehicle_templates" ("verified_by_shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_vehicles" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (12.3ms)[0m  [1m[35mCREATE TABLE "car_us_vehicles" ("id" bigserial primary key, "car_owner_id" bigint, "vin" character varying, "year" integer, "make" character varying, "model" character varying, "trim" character varying, "engine_size" character varying, "transmission" character varying, "mileage" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "ai_specs" text, "ai_suggestions" text, "ai_plain_english" text, "ai_difficulty_notes" text, "last_lookup_at" timestamp(6), "looked_up_by" integer, "chat_messages" jsonb, "ai_personality" jsonb DEFAULT '{}') /*application='CarusApp'*/[0m
+  [1m[35m (8.0ms)[0m  [1m[35mCREATE INDEX "index_car_us_vehicles_on_car_owner_id" ON "car_us_vehicles" ("car_owner_id") /*application='CarusApp'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_vehicles_on_vin" ON "car_us_vehicles" ("vin") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_cable_messages" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.3ms)[0m  [1m[35mCREATE TABLE "solid_cable_messages" ("id" bigserial primary key, "channel" bytea NOT NULL, "payload" bytea NOT NULL, "created_at" timestamp(6) NOT NULL, "channel_hash" bigint NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE INDEX "index_solid_cable_messages_on_channel" ON "solid_cable_messages" ("channel") /*application='CarusApp'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE INDEX "index_solid_cable_messages_on_channel_hash" ON "solid_cable_messages" ("channel_hash") /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE INDEX "index_solid_cable_messages_on_created_at" ON "solid_cable_messages" ("created_at") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_cache_entries" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.9ms)[0m  [1m[35mCREATE TABLE "solid_cache_entries" ("id" bigserial primary key, "key" bytea NOT NULL, "value" bytea NOT NULL, "created_at" timestamp(6) NOT NULL, "key_hash" bigint NOT NULL, "byte_size" integer NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_solid_cache_entries_on_byte_size" ON "solid_cache_entries" ("byte_size") /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE INDEX "index_solid_cache_entries_on_key_hash_and_byte_size" ON "solid_cache_entries" ("key_hash", "byte_size") /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_cache_entries_on_key_hash" ON "solid_cache_entries" ("key_hash") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_blocked_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.3ms)[0m  [1m[35mCREATE TABLE "solid_queue_blocked_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "queue_name" character varying NOT NULL, "priority" integer DEFAULT 0 NOT NULL, "concurrency_key" character varying NOT NULL, "expires_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_blocked_executions_for_release" ON "solid_queue_blocked_executions" ("concurrency_key", "priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_blocked_executions_for_maintenance" ON "solid_queue_blocked_executions" ("expires_at", "concurrency_key") /*application='CarusApp'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_blocked_executions_on_job_id" ON "solid_queue_blocked_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_claimed_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.9ms)[0m  [1m[35mCREATE TABLE "solid_queue_claimed_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "process_id" bigint, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_claimed_executions_on_job_id" ON "solid_queue_claimed_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (4.8ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_claimed_executions_on_process_id_and_job_id" ON "solid_queue_claimed_executions" ("process_id", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_failed_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.8ms)[0m  [1m[35mCREATE TABLE "solid_queue_failed_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "error" text, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_failed_executions_on_job_id" ON "solid_queue_failed_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_jobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.8ms)[0m  [1m[35mCREATE TABLE "solid_queue_jobs" ("id" bigserial primary key, "queue_name" character varying NOT NULL, "class_name" character varying NOT NULL, "arguments" text, "priority" integer DEFAULT 0 NOT NULL, "active_job_id" character varying, "scheduled_at" timestamp(6), "finished_at" timestamp(6), "concurrency_key" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_on_active_job_id" ON "solid_queue_jobs" ("active_job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_on_class_name" ON "solid_queue_jobs" ("class_name") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_on_finished_at" ON "solid_queue_jobs" ("finished_at") /*application='CarusApp'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_for_filtering" ON "solid_queue_jobs" ("queue_name", "finished_at") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_for_alerting" ON "solid_queue_jobs" ("scheduled_at", "finished_at") /*application='CarusApp'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_pauses" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.6ms)[0m  [1m[35mCREATE TABLE "solid_queue_pauses" ("id" bigserial primary key, "queue_name" character varying NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_pauses_on_queue_name" ON "solid_queue_pauses" ("queue_name") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_processes" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE TABLE "solid_queue_processes" ("id" bigserial primary key, "kind" character varying NOT NULL, "last_heartbeat_at" timestamp(6) NOT NULL, "supervisor_id" bigint, "pid" integer NOT NULL, "hostname" character varying, "metadata" text, "created_at" timestamp(6) NOT NULL, "name" character varying NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_processes_on_last_heartbeat_at" ON "solid_queue_processes" ("last_heartbeat_at") /*application='CarusApp'*/[0m
+  [1m[35m (5.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_processes_on_name_and_supervisor_id" ON "solid_queue_processes" ("name", "supervisor_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.8ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_processes_on_supervisor_id" ON "solid_queue_processes" ("supervisor_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_ready_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE TABLE "solid_queue_ready_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "queue_name" character varying NOT NULL, "priority" integer DEFAULT 0 NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_ready_executions_on_job_id" ON "solid_queue_ready_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_poll_all" ON "solid_queue_ready_executions" ("priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (5.6ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_poll_by_queue" ON "solid_queue_ready_executions" ("queue_name", "priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_recurring_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.9ms)[0m  [1m[35mCREATE TABLE "solid_queue_recurring_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "task_key" character varying NOT NULL, "run_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_recurring_executions_on_job_id" ON "solid_queue_recurring_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (6.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_recurring_executions_on_task_key_and_run_at" ON "solid_queue_recurring_executions" ("task_key", "run_at") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_recurring_tasks" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.2ms)[0m  [1m[35mCREATE TABLE "solid_queue_recurring_tasks" ("id" bigserial primary key, "key" character varying NOT NULL, "schedule" character varying NOT NULL, "command" character varying(2048), "class_name" character varying, "arguments" text, "queue_name" character varying, "priority" integer DEFAULT 0, "static" boolean DEFAULT TRUE NOT NULL, "description" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_recurring_tasks_on_key" ON "solid_queue_recurring_tasks" ("key") /*application='CarusApp'*/[0m
+  [1m[35m (3.8ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_recurring_tasks_on_static" ON "solid_queue_recurring_tasks" ("static") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_scheduled_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (11.5ms)[0m  [1m[35mCREATE TABLE "solid_queue_scheduled_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "queue_name" character varying NOT NULL, "priority" integer DEFAULT 0 NOT NULL, "scheduled_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_scheduled_executions_on_job_id" ON "solid_queue_scheduled_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.8ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_dispatch_all" ON "solid_queue_scheduled_executions" ("scheduled_at", "priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_semaphores" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mCREATE TABLE "solid_queue_semaphores" ("id" bigserial primary key, "key" character varying NOT NULL, "value" integer DEFAULT 1 NOT NULL, "expires_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.3ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_semaphores_on_expires_at" ON "solid_queue_semaphores" ("expires_at") /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_semaphores_on_key_and_value" ON "solid_queue_semaphores" ("key", "value") /*application='CarusApp'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_semaphores_on_key" ON "solid_queue_semaphores" ("key") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "technicians" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mCREATE TABLE "technicians" ("id" bigserial primary key, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "reset_password_token" character varying, "reset_password_sent_at" timestamp(6), "remember_created_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "shop_id" bigint NOT NULL, "role" character varying DEFAULT 'tech' NOT NULL, "preferred_hours" decimal(5,2) DEFAULT 40.0, "target_hours" decimal(5,2), "target_service_ids" jsonb DEFAULT '[]') /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_technicians_on_email" ON "technicians" ("email") /*application='CarusApp'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_technicians_on_reset_password_token" ON "technicians" ("reset_password_token") /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE INDEX "index_technicians_on_role" ON "technicians" ("role") /*application='CarusApp'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE INDEX "index_technicians_on_shop_id" ON "technicians" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "waypoint_jobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (11.4ms)[0m  [1m[35mCREATE TABLE "waypoint_jobs" ("id" bigserial primary key, "door" character varying DEFAULT 'app', "raw_capture" text, "vehicle_year" integer, "vehicle_make" character varying, "vehicle_model" character varying, "mileage" integer, "service" character varying NOT NULL, "labor_hours" decimal(6,2), "labor_rate" decimal(8,2), "labor_total" decimal(10,2), "parts_total" decimal(10,2), "total" decimal(10,2), "parts" jsonb DEFAULT '[]', "torque" jsonb DEFAULT '[]', "gaps" jsonb DEFAULT '[]', "status" character varying DEFAULT 'quoted' NOT NULL, "quoted_at" timestamp(6), "completed_at" timestamp(6), "paid_on" timestamp(6), "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "vin" character varying, "plate" character varying, "plate_state" character varying, "vehicle_color" character varying, "vehicle_engine" character varying, "customer_name" character varying, "customer_phone" character varying, "customer_address" character varying) /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_created_at" ON "waypoint_jobs" ("created_at") /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_customer_name" ON "waypoint_jobs" ("customer_name") /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_plate" ON "waypoint_jobs" ("plate") /*application='CarusApp'*/[0m
+  [1m[35m (4.9ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_status" ON "waypoint_jobs" ("status") /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_vehicle_make_and_vehicle_model" ON "waypoint_jobs" ("vehicle_make", "vehicle_model") /*application='CarusApp'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_vin" ON "waypoint_jobs" ("vin") /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mALTER TABLE "active_storage_attachments" ADD CONSTRAINT "fk_rails_c3b3935057"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mALTER TABLE "active_storage_variant_records" ADD CONSTRAINT "fk_rails_993965df05"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mALTER TABLE "car_owners" ADD CONSTRAINT "fk_rails_0189526e53"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.2ms)[0m  [1m[35mALTER TABLE "car_us_booking_requests" ADD CONSTRAINT "fk_rails_9d00baedb6"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.9ms)[0m  [1m[35mALTER TABLE "car_us_booking_requests" ADD CONSTRAINT "fk_rails_d0218e9430"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.5ms)[0m  [1m[35mALTER TABLE "car_us_concerns" ADD CONSTRAINT "fk_rails_a8c7537168"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mALTER TABLE "car_us_conversations" ADD CONSTRAINT "fk_rails_a90a41f582"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mALTER TABLE "car_us_conversations" ADD CONSTRAINT "fk_rails_27eea019bb"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mALTER TABLE "car_us_coupons" ADD CONSTRAINT "fk_rails_35826ddff5"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mALTER TABLE "car_us_flash_alerts" ADD CONSTRAINT "fk_rails_af24aa5ffe"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mALTER TABLE "car_us_flash_alerts" ADD CONSTRAINT "fk_rails_dddeb8be10"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mALTER TABLE "car_us_job_parts" ADD CONSTRAINT "fk_rails_316168b0d1"
+FOREIGN KEY ("service_job_id")
+  REFERENCES "car_us_service_jobs" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.9ms)[0m  [1m[35mALTER TABLE "car_us_messages" ADD CONSTRAINT "fk_rails_84b8ac0fda"
+FOREIGN KEY ("conversation_id")
+  REFERENCES "car_us_conversations" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.8ms)[0m  [1m[35mALTER TABLE "car_us_notifications" ADD CONSTRAINT "fk_rails_e94438021b"
+FOREIGN KEY ("car_owner_id")
+  REFERENCES "car_owners" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.7ms)[0m  [1m[35mALTER TABLE "car_us_redemptions" ADD CONSTRAINT "fk_rails_d40d65da1b"
+FOREIGN KEY ("car_owner_id")
+  REFERENCES "car_owners" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mALTER TABLE "car_us_redemptions" ADD CONSTRAINT "fk_rails_f6e23e64e9"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.6ms)[0m  [1m[35mALTER TABLE "car_us_redemptions" ADD CONSTRAINT "fk_rails_74602326f0"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mALTER TABLE "car_us_service_jobs" ADD CONSTRAINT "fk_rails_b8ae5d6b50"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.5ms)[0m  [1m[35mALTER TABLE "car_us_service_jobs" ADD CONSTRAINT "fk_rails_06492d6f70"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.3ms)[0m  [1m[35mALTER TABLE "car_us_service_records" ADD CONSTRAINT "fk_rails_3598ff18c2"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mALTER TABLE "car_us_services" ADD CONSTRAINT "fk_rails_5ca08f9a40"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (8.4ms)[0m  [1m[35mALTER TABLE "car_us_shop_parts" ADD CONSTRAINT "fk_rails_5e6e16ad0a"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.8ms)[0m  [1m[35mALTER TABLE "car_us_shop_parts" ADD CONSTRAINT "fk_rails_d34a9f7529"
+FOREIGN KEY ("vehicle_template_id")
+  REFERENCES "car_us_vehicle_templates" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[35mALTER TABLE "car_us_vehicle_templates" ADD CONSTRAINT "fk_rails_2b3bc74287"
+FOREIGN KEY ("verified_by_shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (7.3ms)[0m  [1m[35mALTER TABLE "car_us_vehicles" ADD CONSTRAINT "fk_rails_ee759a9047"
+FOREIGN KEY ("car_owner_id")
+  REFERENCES "car_owners" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mALTER TABLE "solid_queue_blocked_executions" ADD CONSTRAINT "fk_rails_4cd34e2228"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mALTER TABLE "solid_queue_claimed_executions" ADD CONSTRAINT "fk_rails_9cfe4d4944"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mALTER TABLE "solid_queue_failed_executions" ADD CONSTRAINT "fk_rails_39bbc7a631"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.1ms)[0m  [1m[35mALTER TABLE "solid_queue_ready_executions" ADD CONSTRAINT "fk_rails_81fcbd66af"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mALTER TABLE "solid_queue_recurring_executions" ADD CONSTRAINT "fk_rails_318a5533ed"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.3ms)[0m  [1m[35mALTER TABLE "solid_queue_scheduled_executions" ADD CONSTRAINT "fk_rails_c4316f352d"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.4ms)[0m  [1m[35mALTER TABLE "technicians" ADD CONSTRAINT "fk_rails_cce905a118"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+  [1m[35m (5.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20261116120000) /*application='CarusApp'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (3.6ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-08 00:26:05.572810', '2026-12-08 00:26:05.572816') RETURNING "key" /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (3.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '0dbb6db33501b1dfa53170517c97a335592a4e30', '2026-12-08 00:26:05.590755', '2026-12-08 00:26:05.590760') RETURNING "key" /*application='CarusApp'*/[0m
+  [1m[35mSQL (31.5ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "action_text_rich_texts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (12.2ms)[0m  [1m[35mCREATE TABLE "action_text_rich_texts" ("id" bigserial primary key, "name" character varying NOT NULL, "body" text, "record_type" character varying NOT NULL, "record_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_action_text_rich_texts_uniqueness" ON "action_text_rich_texts" ("record_type", "record_id", "name") /*application='CarusApp'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_attachments" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.5ms)[0m  [1m[35mCREATE TABLE "active_storage_attachments" ("id" bigserial primary key, "name" character varying NOT NULL, "record_type" character varying NOT NULL, "record_id" bigint NOT NULL, "blob_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.0ms)[0m  [1m[35mCREATE INDEX "index_active_storage_attachments_on_blob_id" ON "active_storage_attachments" ("blob_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_attachments_uniqueness" ON "active_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_blobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.7ms)[0m  [1m[35mCREATE TABLE "active_storage_blobs" ("id" bigserial primary key, "key" character varying NOT NULL, "filename" character varying NOT NULL, "content_type" character varying, "metadata" text, "service_name" character varying NOT NULL, "byte_size" bigint NOT NULL, "checksum" character varying, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_blobs_on_key" ON "active_storage_blobs" ("key") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "active_storage_variant_records" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mCREATE TABLE "active_storage_variant_records" ("id" bigserial primary key, "blob_id" bigint NOT NULL, "variation_digest" character varying NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_variant_records_uniqueness" ON "active_storage_variant_records" ("blob_id", "variation_digest") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_owners" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.5ms)[0m  [1m[35mCREATE TABLE "car_owners" ("id" bigserial primary key, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "reset_password_token" character varying, "reset_password_sent_at" timestamp(6), "remember_created_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "shop_id" bigint, "first_name" character varying, "last_name" character varying, "address" character varying, "work_address" character varying, "occupation" character varying, "work_days" character varying, "commute_type" character varying, "onboarding_step" character varying, "onboarding_completed" boolean, "onboarding_messages" jsonb) /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_owners_on_email" ON "car_owners" ("email") /*application='CarusApp'*/[0m
+  [1m[35m (5.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_owners_on_reset_password_token" ON "car_owners" ("reset_password_token") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_car_owners_on_shop_id" ON "car_owners" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_booking_requests" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.8ms)[0m  [1m[35mCREATE TABLE "car_us_booking_requests" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "service_type" character varying, "preferred_date" date, "preferred_time" character varying, "notes" text, "status" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "service_types" text, "technician_id" bigint, "shop_notified_at" timestamp(6), "flash_alert_id" integer) /*application='CarusApp'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mCREATE INDEX "index_car_us_booking_requests_on_technician_id" ON "car_us_booking_requests" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE INDEX "index_car_us_booking_requests_on_vehicle_id" ON "car_us_booking_requests" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_concerns" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.9ms)[0m  [1m[35mCREATE TABLE "car_us_concerns" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "title" character varying, "description" text, "severity" character varying, "flagged_by" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_car_us_concerns_on_vehicle_id" ON "car_us_concerns" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_conversations" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.3ms)[0m  [1m[35mCREATE TABLE "car_us_conversations" ("id" bigserial primary key, "technician_id" bigint NOT NULL, "vehicle_id" bigint, "title" character varying, "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE INDEX "index_car_us_conversations_on_technician_id" ON "car_us_conversations" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_conversations_on_vehicle_id" ON "car_us_conversations" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_coupons" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.7ms)[0m  [1m[35mCREATE TABLE "car_us_coupons" ("id" bigserial primary key, "shop_id" bigint, "code" character varying, "barcode" character varying, "description" text, "expires_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_car_us_coupons_on_shop_id" ON "car_us_coupons" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_flash_alerts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (11.0ms)[0m  [1m[35mCREATE TABLE "car_us_flash_alerts" ("id" bigserial primary key, "shop_id" bigint NOT NULL, "technician_id" bigint NOT NULL, "title" character varying, "description" text, "discount_percentage" integer, "duration_hours" integer, "code" character varying, "expires_at" timestamp(6), "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_flash_alerts_on_shop_id" ON "car_us_flash_alerts" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE INDEX "index_car_us_flash_alerts_on_technician_id" ON "car_us_flash_alerts" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_job_parts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.1ms)[0m  [1m[35mCREATE TABLE "car_us_job_parts" ("id" bigserial primary key, "service_job_id" bigint NOT NULL, "name" character varying NOT NULL, "quantity" decimal(6,2) DEFAULT 1.0, "cost" decimal(8,2), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_job_parts_on_service_job_id" ON "car_us_job_parts" ("service_job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_labor_times" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.9ms)[0m  [1m[35mCREATE TABLE "car_us_labor_times" ("id" bigserial primary key, "service" character varying NOT NULL, "category" character varying, "hours" decimal NOT NULL, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "make" character varying, "model" character varying, "year_start" integer, "year_end" integer, "engine_size" character varying, "generation" character varying) /*application='CarusApp'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_labor_times_on_make_and_model" ON "car_us_labor_times" ("make", "model") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_labor_times_on_service_and_vehicle" ON "car_us_labor_times" ("service", "make", "model", "year_start", "year_end") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_messages" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.2ms)[0m  [1m[35mCREATE TABLE "car_us_messages" ("id" bigserial primary key, "conversation_id" bigint NOT NULL, "role" character varying DEFAULT 'tech' NOT NULL, "content" text, "metadata" jsonb, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE INDEX "index_car_us_messages_on_conversation_id" ON "car_us_messages" ("conversation_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_notifications" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.4ms)[0m  [1m[35mCREATE TABLE "car_us_notifications" ("id" bigserial primary key, "car_owner_id" bigint NOT NULL, "title" character varying, "body" text, "read" boolean, "category" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE INDEX "index_car_us_notifications_on_car_owner_id" ON "car_us_notifications" ("car_owner_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_part_cross_references" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.4ms)[0m  [1m[35mCREATE TABLE "car_us_part_cross_references" ("id" bigserial primary key, "oem_number" character varying NOT NULL, "brand" character varying NOT NULL, "brand_number" character varying NOT NULL, "part_category" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "idx_cross_refs_on_oem_and_brand" ON "car_us_part_cross_references" ("oem_number", "brand") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_redemptions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.2ms)[0m  [1m[35mCREATE TABLE "car_us_redemptions" ("id" bigserial primary key, "redeemable_type" character varying NOT NULL, "redeemable_id" bigint NOT NULL, "car_owner_id" bigint NOT NULL, "shop_id" bigint NOT NULL, "technician_id" bigint, "redeemed_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_car_owner_id" ON "car_us_redemptions" ("car_owner_id") /*application='CarusApp'*/[0m
+  [1m[35m (4.8ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_redeemable" ON "car_us_redemptions" ("redeemable_type", "redeemable_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_shop_id" ON "car_us_redemptions" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE INDEX "index_car_us_redemptions_on_technician_id" ON "car_us_redemptions" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_service_jobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.5ms)[0m  [1m[35mCREATE TABLE "car_us_service_jobs" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "technician_id" bigint NOT NULL, "description" character varying NOT NULL, "book_hours" decimal(4,2), "status" character varying DEFAULT 'open' NOT NULL, "notes" text, "completed_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_jobs_on_technician_id" ON "car_us_service_jobs" ("technician_id") /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_jobs_on_vehicle_id" ON "car_us_service_jobs" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_service_parts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.2ms)[0m  [1m[35mCREATE TABLE "car_us_service_parts" ("id" bigserial primary key, "service" character varying NOT NULL, "part_name" character varying NOT NULL, "part_number" character varying, "oem_number" character varying, "brand" character varying, "position" character varying, "quantity" decimal(6,2) DEFAULT 1.0, "unit_cost" decimal(8,2), "supplier" character varying, "source" character varying, "confidence" character varying DEFAULT 'single_source', "verified_on_vehicle" boolean DEFAULT FALSE NOT NULL, "notes" text, "make" character varying, "model" character varying, "year_start" integer, "year_end" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_parts_on_make_and_model" ON "car_us_service_parts" ("make", "model") /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_service_parts_on_service_and_vehicle" ON "car_us_service_parts" ("service", "part_name", "make", "model", "year_start", "year_end") /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_parts_on_service" ON "car_us_service_parts" ("service") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_service_records" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.3ms)[0m  [1m[35mCREATE TABLE "car_us_service_records" ("id" bigserial primary key, "vehicle_id" bigint NOT NULL, "service_date" date, "mileage" integer, "description" text, "technician_name" character varying, "cost" decimal, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_car_us_service_records_on_vehicle_id" ON "car_us_service_records" ("vehicle_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_services" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.1ms)[0m  [1m[35mCREATE TABLE "car_us_services" ("id" bigserial primary key, "shop_id" bigint NOT NULL, "name" character varying, "description" text, "price" decimal, "duration_minutes" integer, "active" boolean DEFAULT TRUE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.8ms)[0m  [1m[35mCREATE INDEX "index_car_us_services_on_shop_id" ON "car_us_services" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_shop_parts" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.8ms)[0m  [1m[35mCREATE TABLE "car_us_shop_parts" ("id" bigserial primary key, "shop_id" bigint NOT NULL, "vehicle_template_id" bigint, "part_category" character varying NOT NULL, "oem_number" character varying, "shop_number" character varying NOT NULL, "brand" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "idx_shop_parts_on_shop_template_category" ON "car_us_shop_parts" ("shop_id", "vehicle_template_id", "part_category") /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE INDEX "index_car_us_shop_parts_on_shop_id" ON "car_us_shop_parts" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (6.8ms)[0m  [1m[35mCREATE INDEX "index_car_us_shop_parts_on_vehicle_template_id" ON "car_us_shop_parts" ("vehicle_template_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_shops" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.2ms)[0m  [1m[35mCREATE TABLE "car_us_shops" ("id" bigserial primary key, "name" character varying, "slug" character varying, "address" character varying, "phone" character varying, "email" character varying, "website" character varying, "description" text, "active" boolean, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "settings" jsonb DEFAULT '{}', "auto_update_parts" boolean DEFAULT FALSE NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_torque_specs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.5ms)[0m  [1m[35mCREATE TABLE "car_us_torque_specs" ("id" bigserial primary key, "component" character varying NOT NULL, "fastener" character varying NOT NULL, "value" decimal(8,2) NOT NULL, "unit" character varying DEFAULT 'ft-lb' NOT NULL, "applies_to" character varying, "source" character varying, "confidence" character varying DEFAULT 'single_source', "verified_on_vehicle" boolean DEFAULT FALSE NOT NULL, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_torque_specs_on_component_and_fastener" ON "car_us_torque_specs" ("component", "fastener") /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_car_us_torque_specs_on_component" ON "car_us_torque_specs" ("component") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_vehicle_templates" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE TABLE "car_us_vehicle_templates" ("id" bigserial primary key, "make" character varying NOT NULL, "model" character varying NOT NULL, "year" integer NOT NULL, "engine_size" character varying, "trim" character varying, "oil_weight" character varying, "oil_capacity_qts" decimal(4,1), "coolant_type" character varying, "transmission_fluid_spec" character varying, "brake_fluid_spec" character varying, "oil_filter_oem" character varying, "cabin_air_filter_oem" character varying, "engine_air_filter_oem" character varying, "drain_plug_torque_ft_lbs" integer, "spark_plug_spec" character varying, "tire_size" character varying, "tire_pressure_f" integer, "tire_pressure_r" integer, "ai_difficulty_notes" text, "ai_suggestions" jsonb, "source" character varying DEFAULT 'ai_generated' NOT NULL, "verified_by_shop_id" bigint, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "idx_vehicle_templates_on_make_model_year_engine" ON "car_us_vehicle_templates" ("make", "model", "year", "engine_size") /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE INDEX "index_car_us_vehicle_templates_on_verified_by_shop_id" ON "car_us_vehicle_templates" ("verified_by_shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "car_us_vehicles" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.8ms)[0m  [1m[35mCREATE TABLE "car_us_vehicles" ("id" bigserial primary key, "car_owner_id" bigint, "vin" character varying, "year" integer, "make" character varying, "model" character varying, "trim" character varying, "engine_size" character varying, "transmission" character varying, "mileage" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "ai_specs" text, "ai_suggestions" text, "ai_plain_english" text, "ai_difficulty_notes" text, "last_lookup_at" timestamp(6), "looked_up_by" integer, "chat_messages" jsonb, "ai_personality" jsonb DEFAULT '{}') /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_car_us_vehicles_on_car_owner_id" ON "car_us_vehicles" ("car_owner_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_car_us_vehicles_on_vin" ON "car_us_vehicles" ("vin") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_cable_messages" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.0ms)[0m  [1m[35mCREATE TABLE "solid_cable_messages" ("id" bigserial primary key, "channel" bytea NOT NULL, "payload" bytea NOT NULL, "created_at" timestamp(6) NOT NULL, "channel_hash" bigint NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_solid_cable_messages_on_channel" ON "solid_cable_messages" ("channel") /*application='CarusApp'*/[0m
+  [1m[35m (5.6ms)[0m  [1m[35mCREATE INDEX "index_solid_cable_messages_on_channel_hash" ON "solid_cable_messages" ("channel_hash") /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE INDEX "index_solid_cable_messages_on_created_at" ON "solid_cable_messages" ("created_at") /*application='CarusApp'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_cache_entries" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE TABLE "solid_cache_entries" ("id" bigserial primary key, "key" bytea NOT NULL, "value" bytea NOT NULL, "created_at" timestamp(6) NOT NULL, "key_hash" bigint NOT NULL, "byte_size" integer NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (6.5ms)[0m  [1m[35mCREATE INDEX "index_solid_cache_entries_on_byte_size" ON "solid_cache_entries" ("byte_size") /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_solid_cache_entries_on_key_hash_and_byte_size" ON "solid_cache_entries" ("key_hash", "byte_size") /*application='CarusApp'*/[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_cache_entries_on_key_hash" ON "solid_cache_entries" ("key_hash") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_blocked_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.6ms)[0m  [1m[35mCREATE TABLE "solid_queue_blocked_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "queue_name" character varying NOT NULL, "priority" integer DEFAULT 0 NOT NULL, "concurrency_key" character varying NOT NULL, "expires_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (9.2ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_blocked_executions_for_release" ON "solid_queue_blocked_executions" ("concurrency_key", "priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_blocked_executions_for_maintenance" ON "solid_queue_blocked_executions" ("expires_at", "concurrency_key") /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_blocked_executions_on_job_id" ON "solid_queue_blocked_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_claimed_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.9ms)[0m  [1m[35mCREATE TABLE "solid_queue_claimed_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "process_id" bigint, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_claimed_executions_on_job_id" ON "solid_queue_claimed_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_claimed_executions_on_process_id_and_job_id" ON "solid_queue_claimed_executions" ("process_id", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_failed_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.1ms)[0m  [1m[35mCREATE TABLE "solid_queue_failed_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "error" text, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_failed_executions_on_job_id" ON "solid_queue_failed_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_jobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE TABLE "solid_queue_jobs" ("id" bigserial primary key, "queue_name" character varying NOT NULL, "class_name" character varying NOT NULL, "arguments" text, "priority" integer DEFAULT 0 NOT NULL, "active_job_id" character varying, "scheduled_at" timestamp(6), "finished_at" timestamp(6), "concurrency_key" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_on_active_job_id" ON "solid_queue_jobs" ("active_job_id") /*application='CarusApp'*/[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_on_class_name" ON "solid_queue_jobs" ("class_name") /*application='CarusApp'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_on_finished_at" ON "solid_queue_jobs" ("finished_at") /*application='CarusApp'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_for_filtering" ON "solid_queue_jobs" ("queue_name", "finished_at") /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_jobs_for_alerting" ON "solid_queue_jobs" ("scheduled_at", "finished_at") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_pauses" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.6ms)[0m  [1m[35mCREATE TABLE "solid_queue_pauses" ("id" bigserial primary key, "queue_name" character varying NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_pauses_on_queue_name" ON "solid_queue_pauses" ("queue_name") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_processes" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.4ms)[0m  [1m[35mCREATE TABLE "solid_queue_processes" ("id" bigserial primary key, "kind" character varying NOT NULL, "last_heartbeat_at" timestamp(6) NOT NULL, "supervisor_id" bigint, "pid" integer NOT NULL, "hostname" character varying, "metadata" text, "created_at" timestamp(6) NOT NULL, "name" character varying NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_processes_on_last_heartbeat_at" ON "solid_queue_processes" ("last_heartbeat_at") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_processes_on_name_and_supervisor_id" ON "solid_queue_processes" ("name", "supervisor_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_processes_on_supervisor_id" ON "solid_queue_processes" ("supervisor_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_ready_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.8ms)[0m  [1m[35mCREATE TABLE "solid_queue_ready_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "queue_name" character varying NOT NULL, "priority" integer DEFAULT 0 NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_ready_executions_on_job_id" ON "solid_queue_ready_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_poll_all" ON "solid_queue_ready_executions" ("priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_poll_by_queue" ON "solid_queue_ready_executions" ("queue_name", "priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_recurring_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE TABLE "solid_queue_recurring_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "task_key" character varying NOT NULL, "run_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_recurring_executions_on_job_id" ON "solid_queue_recurring_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_recurring_executions_on_task_key_and_run_at" ON "solid_queue_recurring_executions" ("task_key", "run_at") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_recurring_tasks" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (7.4ms)[0m  [1m[35mCREATE TABLE "solid_queue_recurring_tasks" ("id" bigserial primary key, "key" character varying NOT NULL, "schedule" character varying NOT NULL, "command" character varying(2048), "class_name" character varying, "arguments" text, "queue_name" character varying, "priority" integer DEFAULT 0, "static" boolean DEFAULT TRUE NOT NULL, "description" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_recurring_tasks_on_key" ON "solid_queue_recurring_tasks" ("key") /*application='CarusApp'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_recurring_tasks_on_static" ON "solid_queue_recurring_tasks" ("static") /*application='CarusApp'*/[0m
+  [1m[35m (2.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_scheduled_executions" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mCREATE TABLE "solid_queue_scheduled_executions" ("id" bigserial primary key, "job_id" bigint NOT NULL, "queue_name" character varying NOT NULL, "priority" integer DEFAULT 0 NOT NULL, "scheduled_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_scheduled_executions_on_job_id" ON "solid_queue_scheduled_executions" ("job_id") /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_dispatch_all" ON "solid_queue_scheduled_executions" ("scheduled_at", "priority", "job_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mDROP TABLE IF EXISTS "solid_queue_semaphores" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mCREATE TABLE "solid_queue_semaphores" ("id" bigserial primary key, "key" character varying NOT NULL, "value" integer DEFAULT 1 NOT NULL, "expires_at" timestamp(6) NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_semaphores_on_expires_at" ON "solid_queue_semaphores" ("expires_at") /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE INDEX "index_solid_queue_semaphores_on_key_and_value" ON "solid_queue_semaphores" ("key", "value") /*application='CarusApp'*/[0m
+  [1m[35m (5.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_solid_queue_semaphores_on_key" ON "solid_queue_semaphores" ("key") /*application='CarusApp'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "technicians" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.7ms)[0m  [1m[35mCREATE TABLE "technicians" ("id" bigserial primary key, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "reset_password_token" character varying, "reset_password_sent_at" timestamp(6), "remember_created_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "shop_id" bigint NOT NULL, "role" character varying DEFAULT 'tech' NOT NULL, "preferred_hours" decimal(5,2) DEFAULT 40.0, "target_hours" decimal(5,2), "target_service_ids" jsonb DEFAULT '[]') /*application='CarusApp'*/[0m
+  [1m[35m (3.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_technicians_on_email" ON "technicians" ("email") /*application='CarusApp'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_technicians_on_reset_password_token" ON "technicians" ("reset_password_token") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_technicians_on_role" ON "technicians" ("role") /*application='CarusApp'*/[0m
+  [1m[35m (3.8ms)[0m  [1m[35mCREATE INDEX "index_technicians_on_shop_id" ON "technicians" ("shop_id") /*application='CarusApp'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mDROP TABLE IF EXISTS "waypoint_jobs" CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.8ms)[0m  [1m[35mCREATE TABLE "waypoint_jobs" ("id" bigserial primary key, "door" character varying DEFAULT 'app', "raw_capture" text, "vehicle_year" integer, "vehicle_make" character varying, "vehicle_model" character varying, "mileage" integer, "service" character varying NOT NULL, "labor_hours" decimal(6,2), "labor_rate" decimal(8,2), "labor_total" decimal(10,2), "parts_total" decimal(10,2), "total" decimal(10,2), "parts" jsonb DEFAULT '[]', "torque" jsonb DEFAULT '[]', "gaps" jsonb DEFAULT '[]', "status" character varying DEFAULT 'quoted' NOT NULL, "quoted_at" timestamp(6), "completed_at" timestamp(6), "paid_on" timestamp(6), "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "vin" character varying, "plate" character varying, "plate_state" character varying, "vehicle_color" character varying, "vehicle_engine" character varying, "customer_name" character varying, "customer_phone" character varying, "customer_address" character varying) /*application='CarusApp'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_created_at" ON "waypoint_jobs" ("created_at") /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_customer_name" ON "waypoint_jobs" ("customer_name") /*application='CarusApp'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_plate" ON "waypoint_jobs" ("plate") /*application='CarusApp'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_status" ON "waypoint_jobs" ("status") /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_vehicle_make_and_vehicle_model" ON "waypoint_jobs" ("vehicle_make", "vehicle_model") /*application='CarusApp'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE INDEX "index_waypoint_jobs_on_vin" ON "waypoint_jobs" ("vin") /*application='CarusApp'*/[0m
+  [1m[35m (6.9ms)[0m  [1m[35mALTER TABLE "active_storage_attachments" ADD CONSTRAINT "fk_rails_c3b3935057"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.7ms)[0m  [1m[35mALTER TABLE "active_storage_variant_records" ADD CONSTRAINT "fk_rails_993965df05"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mALTER TABLE "car_owners" ADD CONSTRAINT "fk_rails_0189526e53"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mALTER TABLE "car_us_booking_requests" ADD CONSTRAINT "fk_rails_9d00baedb6"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.2ms)[0m  [1m[35mALTER TABLE "car_us_booking_requests" ADD CONSTRAINT "fk_rails_d0218e9430"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.2ms)[0m  [1m[35mALTER TABLE "car_us_concerns" ADD CONSTRAINT "fk_rails_a8c7537168"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mALTER TABLE "car_us_conversations" ADD CONSTRAINT "fk_rails_a90a41f582"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mALTER TABLE "car_us_conversations" ADD CONSTRAINT "fk_rails_27eea019bb"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mALTER TABLE "car_us_coupons" ADD CONSTRAINT "fk_rails_35826ddff5"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (5.5ms)[0m  [1m[35mALTER TABLE "car_us_flash_alerts" ADD CONSTRAINT "fk_rails_af24aa5ffe"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mALTER TABLE "car_us_flash_alerts" ADD CONSTRAINT "fk_rails_dddeb8be10"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (7.3ms)[0m  [1m[35mALTER TABLE "car_us_job_parts" ADD CONSTRAINT "fk_rails_316168b0d1"
+FOREIGN KEY ("service_job_id")
+  REFERENCES "car_us_service_jobs" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.6ms)[0m  [1m[35mALTER TABLE "car_us_messages" ADD CONSTRAINT "fk_rails_84b8ac0fda"
+FOREIGN KEY ("conversation_id")
+  REFERENCES "car_us_conversations" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (7.3ms)[0m  [1m[35mALTER TABLE "car_us_notifications" ADD CONSTRAINT "fk_rails_e94438021b"
+FOREIGN KEY ("car_owner_id")
+  REFERENCES "car_owners" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mALTER TABLE "car_us_redemptions" ADD CONSTRAINT "fk_rails_d40d65da1b"
+FOREIGN KEY ("car_owner_id")
+  REFERENCES "car_owners" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (8.2ms)[0m  [1m[35mALTER TABLE "car_us_redemptions" ADD CONSTRAINT "fk_rails_f6e23e64e9"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mALTER TABLE "car_us_redemptions" ADD CONSTRAINT "fk_rails_74602326f0"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (10.4ms)[0m  [1m[35mALTER TABLE "car_us_service_jobs" ADD CONSTRAINT "fk_rails_b8ae5d6b50"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (8.0ms)[0m  [1m[35mALTER TABLE "car_us_service_jobs" ADD CONSTRAINT "fk_rails_06492d6f70"
+FOREIGN KEY ("technician_id")
+  REFERENCES "technicians" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (6.5ms)[0m  [1m[35mALTER TABLE "car_us_service_records" ADD CONSTRAINT "fk_rails_3598ff18c2"
+FOREIGN KEY ("vehicle_id")
+  REFERENCES "car_us_vehicles" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (9.4ms)[0m  [1m[35mALTER TABLE "car_us_services" ADD CONSTRAINT "fk_rails_5ca08f9a40"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (7.3ms)[0m  [1m[35mALTER TABLE "car_us_shop_parts" ADD CONSTRAINT "fk_rails_5e6e16ad0a"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (7.1ms)[0m  [1m[35mALTER TABLE "car_us_shop_parts" ADD CONSTRAINT "fk_rails_d34a9f7529"
+FOREIGN KEY ("vehicle_template_id")
+  REFERENCES "car_us_vehicle_templates" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (13.1ms)[0m  [1m[35mALTER TABLE "car_us_vehicle_templates" ADD CONSTRAINT "fk_rails_2b3bc74287"
+FOREIGN KEY ("verified_by_shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (12.9ms)[0m  [1m[35mALTER TABLE "car_us_vehicles" ADD CONSTRAINT "fk_rails_ee759a9047"
+FOREIGN KEY ("car_owner_id")
+  REFERENCES "car_owners" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (16.5ms)[0m  [1m[35mALTER TABLE "solid_queue_blocked_executions" ADD CONSTRAINT "fk_rails_4cd34e2228"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.9ms)[0m  [1m[35mALTER TABLE "solid_queue_claimed_executions" ADD CONSTRAINT "fk_rails_9cfe4d4944"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (10.1ms)[0m  [1m[35mALTER TABLE "solid_queue_failed_executions" ADD CONSTRAINT "fk_rails_39bbc7a631"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (11.3ms)[0m  [1m[35mALTER TABLE "solid_queue_ready_executions" ADD CONSTRAINT "fk_rails_81fcbd66af"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.3ms)[0m  [1m[35mALTER TABLE "solid_queue_recurring_executions" ADD CONSTRAINT "fk_rails_318a5533ed"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (9.4ms)[0m  [1m[35mALTER TABLE "solid_queue_scheduled_executions" ADD CONSTRAINT "fk_rails_c4316f352d"
+FOREIGN KEY ("job_id")
+  REFERENCES "solid_queue_jobs" ("id")
+ ON DELETE CASCADE /*application='CarusApp'*/[0m
+  [1m[35m (8.2ms)[0m  [1m[35mALTER TABLE "technicians" ADD CONSTRAINT "fk_rails_cce905a118"
+FOREIGN KEY ("shop_id")
+  REFERENCES "car_us_shops" ("id")
+ /*application='CarusApp'*/[0m
+  [1m[35m (13.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+  [1m[35m (6.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20261116120000) /*application='CarusApp'*/[0m
+  [1m[35m (14.6ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (5.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-12-08 00:26:07.614127', '2026-12-08 00:26:07.614135') RETURNING "key" /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Update (7.0ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2026-12-08 00:26:07.639025' WHERE "ar_internal_metadata"."key" = 'environment' /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (6.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '0dbb6db33501b1dfa53170517c97a335592a4e30', '2026-12-08 00:26:07.658912', '2026-12-08 00:26:07.658918') RETURNING "key" /*application='CarusApp'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mCarUs::Vehicle Count (32.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "car_us_vehicles" /*application='CarusApp'*/[0m
+  [1m[36mCarOwner Count (1.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "car_owners" /*application='CarusApp'*/[0m
+  [1m[36mTechnician Count (1.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "technicians" /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mActiveRecord::SchemaMigration Load (1.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+Started GET "/" for 127.0.0.1 at 2026-12-07 19:27:03 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+Processing by CarUs::PagesController#home as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/home.html.erb within layouts/car_us/car_owner
+  [1m[36mCarUs::Shop Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_shops" WHERE "car_us_shops"."active" = TRUE LIMIT 1 /*action='home',application='CarusApp',controller='pages'*/[0m
+  ↳ app/views/car_us/pages/home.html.erb:159
+  Rendered car_us/pages/home.html.erb within layouts/car_us/car_owner (Duration: 13.1ms | GC: 0.0ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 1.0ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 48.7ms | GC: 0.0ms)
+Completed 200 OK in 175ms (Views: 62.5ms | ActiveRecord: 19.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/waypoint" for 127.0.0.1 at 2026-12-07 19:27:04 -0500
+Processing by WaypointController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering waypoint/index.html.erb within layouts/application
+  Rendered shared/_workbench_nav.html.erb (Duration: 9.4ms | GC: 0.0ms)
+  Rendered waypoint/index.html.erb within layouts/application (Duration: 13.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.6ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 19ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (undefined local variable or method 'studio_path' for an instance of #<Class:0x00007fe2338af148>)
+Caused by: NameError (undefined local variable or method 'studio_path' for an instance of #<Class:0x00007fe2338af148>)
+
+Information for: ActionView::Template::Error (undefined local variable or method 'studio_path' for an instance of #<Class:0x00007fe2338af148>):
+    49:     <% else %>
+    50:       <div class="flex items-center gap-1.5">
+    51:         <a href="<%= studio_path %>" class="tracking-[0.02em] text-zinc-400 font-['Inter',system-ui,sans-serif] font-medium text-[15px] hover:text-zinc-200 transition-colors">The Studio</a>
+    52:         <span class="text-[11px] text-zinc-500 font-['Inter',system-ui,sans-serif] font-medium py-0.5 px-1.5 border border-zinc-800 rounded-sm">APPS</span>
+    53:       </div>
+    54:     <% end %>
+    55: 
+  
+app/views/shared/_workbench_nav.html.erb:52
+app/views/waypoint/index.html.erb:8
+
+Information for cause: NameError (undefined local variable or method 'studio_path' for an instance of #<Class:0x00007fe2338af148>):
+  
+app/views/shared/_workbench_nav.html.erb:52
+app/views/waypoint/index.html.erb:8
+Started GET "/carus/shops/habibi" for 127.0.0.1 at 2026-12-07 19:27:05 -0500
+Processing by CarUs::ShopsController#show as */*
+  Parameters: {"slug" => "habibi"}
+  [1m[36mCarUs::Shop Load (0.9ms)[0m  [1m[34mSELECT "car_us_shops".* FROM "car_us_shops" WHERE "car_us_shops"."slug" = 'habibi' LIMIT 1 /*action='show',application='CarusApp',controller='shops'*/[0m
+  ↳ app/controllers/car_us/shops_controller.rb:4:in 'CarUs::ShopsController#show'
+Completed 404 Not Found in 13ms (ActiveRecord: 3.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+ActiveRecord::RecordNotFound (Couldn't find CarUs::Shop with [WHERE "car_us_shops"."slug" = $1]):
+  
+app/controllers/car_us/shops_controller.rb:4:in 'CarUs::ShopsController#show'
+Started GET "/carus/welcome" for 127.0.0.1 at 2026-12-07 19:27:05 -0500
+Processing by CarUs::PagesController#welcome as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/welcome.html.erb within layouts/car_us/car_owner
+  Rendered car_us/pages/welcome.html.erb within layouts/car_us/car_owner (Duration: 2.4ms | GC: 0.2ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 6.1ms | GC: 0.2ms)
+Completed 200 OK in 8ms (Views: 6.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.2ms)
+
+
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mCarUs::Shop Count (26.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "car_us_shops" /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Shop Load (0.8ms)[0m  [1m[34mSELECT "car_us_shops".* FROM "car_us_shops" ORDER BY "car_us_shops"."id" ASC LIMIT 1 /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mActiveRecord::SchemaMigration Load (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+  [1m[36mActiveRecord::SchemaMigration Load (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+  [1m[36mCarOwner Load (2.2ms)[0m  [1m[34mSELECT "car_owners".* FROM "car_owners" WHERE "car_owners"."email" = 'demo@carus.app' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarOwner Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_owners" WHERE "car_owners"."email" = 'demo@carus.app' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarOwner Create (1.7ms)[0m  [1m[32mINSERT INTO "car_owners" ("email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "created_at", "updated_at", "shop_id", "first_name", "last_name", "address", "work_address", "occupation", "work_days", "commute_type", "onboarding_step", "onboarding_completed", "onboarding_messages") VALUES ('demo@carus.app', '$2a$12$Lnceb1Tp4a/0BD7Kpq0JG.NpoeSAnGPl9lGNdMzwAhkwdjA4AFTxu', NULL, NULL, NULL, '2026-12-08 00:28:57.567898', '2026-12-08 00:28:57.567898', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (1.0ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Oil Change' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (1.2ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Oil Change', 'Maintenance', 0.3, NULL, '2026-12-08 00:28:57.667908', '2026-12-08 00:28:57.667908', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (4.5ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Tire Rotation' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.6ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Tire Rotation', 'Maintenance', 0.2, NULL, '2026-12-08 00:28:57.685569', '2026-12-08 00:28:57.685569', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Brake Pads - Front' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.4ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Brake Pads - Front', 'Brakes', 1.0, NULL, '2026-12-08 00:28:57.706655', '2026-12-08 00:28:57.706655', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Brake Pads - Rear' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.1ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Brake Pads - Rear', 'Brakes', 1.0, NULL, '2026-12-08 00:28:57.726917', '2026-12-08 00:28:57.726917', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.8ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.8ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Starter Replacement' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.2ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Starter Replacement', 'Electrical', 0.8, NULL, '2026-12-08 00:28:57.746749', '2026-12-08 00:28:57.746749', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.6ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Alternator Replacement' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.7ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Alternator Replacement', 'Electrical', 1.2, NULL, '2026-12-08 00:28:57.770064', '2026-12-08 00:28:57.770064', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Radiator Replacement' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.0ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Radiator Replacement', 'Cooling', 1.5, NULL, '2026-12-08 00:28:57.791628', '2026-12-08 00:28:57.791628', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.9ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Water Pump' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Water Pump', 'Cooling', 2.0, NULL, '2026-12-08 00:28:57.814848', '2026-12-08 00:28:57.814848', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.5ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Thermostat' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Thermostat', 'Cooling', 0.8, NULL, '2026-12-08 00:28:57.837773', '2026-12-08 00:28:57.837773', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Timing Belt' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.2ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Timing Belt', 'Engine', 2.5, NULL, '2026-12-08 00:28:57.859601', '2026-12-08 00:28:57.859601', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.9ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Spark Plugs' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Spark Plugs', 'Ignition', 0.6, NULL, '2026-12-08 00:28:57.881220', '2026-12-08 00:28:57.881220', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.7ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Standard Tune Up (4 cylinder) w/ Coil Packs' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.0ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Standard Tune Up (4 cylinder) w/ Coil Packs', 'Ignition', 1.5, NULL, '2026-12-08 00:28:57.903390', '2026-12-08 00:28:57.903390', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Camshaft Position Sensor Diagnosis' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.6ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Camshaft Position Sensor Diagnosis', 'Diagnostic', 0.5, NULL, '2026-12-08 00:28:57.927101', '2026-12-08 00:28:57.927101', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.5ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.5ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Camshaft Position Sensor R&I (Single)' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.0ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Camshaft Position Sensor R&I (Single)', 'Engine', 0.5, NULL, '2026-12-08 00:28:57.947530', '2026-12-08 00:28:57.947530', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Camshaft Position Sensor R&I (Both)' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Camshaft Position Sensor R&I (Both)', 'Engine', 0.8, NULL, '2026-12-08 00:28:57.969584', '2026-12-08 00:28:57.969584', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Camshaft Position Sensor R&I (4 cyl)' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (7.1ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Camshaft Position Sensor R&I (4 cyl)', 'Engine', 0.4, NULL, '2026-12-08 00:28:57.992500', '2026-12-08 00:28:57.992500', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Alignment' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.6ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Alignment', 'Suspension', 1.0, NULL, '2026-12-08 00:28:58.022196', '2026-12-08 00:28:58.022196', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (1.1ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Battery Replacement' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.1ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Battery Replacement', 'Electrical', 0.3, NULL, '2026-12-08 00:28:58.046491', '2026-12-08 00:28:58.046491', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Brake Flush' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.3ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Brake Flush', 'Brakes', 1.0, NULL, '2026-12-08 00:28:58.068410', '2026-12-08 00:28:58.068410', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Coolant Flush' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Coolant Flush', 'Cooling', 0.8, NULL, '2026-12-08 00:28:58.090396', '2026-12-08 00:28:58.090396', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'A/C Service' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.3ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('A/C Service', 'HVAC', 0.5, NULL, '2026-12-08 00:28:58.112841', '2026-12-08 00:28:58.112841', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'A/C Compressor Install' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('A/C Compressor Install', 'HVAC', 4.0, NULL, '2026-12-08 00:28:58.135076', '2026-12-08 00:28:58.135076', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Mount and Balance (single)' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.5ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Mount and Balance (single)', 'Tires', 0.2, NULL, '2026-12-08 00:28:58.156491', '2026-12-08 00:28:58.156491', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.8ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Mount and Balance (set)' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.9ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Mount and Balance (set)', 'Tires', 0.5, NULL, '2026-12-08 00:28:58.178464', '2026-12-08 00:28:58.178464', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (4.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Oil Change + Air Filters' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.5ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Oil Change + Air Filters', 'Engine', 0.7, NULL, '2026-12-08 00:28:58.200267', '2026-12-08 00:28:58.200267', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Oil Change + Tire Rotation' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.2ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Oil Change + Tire Rotation', 'Engine', 0.9, NULL, '2026-12-08 00:28:58.222768', '2026-12-08 00:28:58.222768', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.9ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Brake Fluid Exchange' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.1ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Brake Fluid Exchange', 'Brakes', 0.6, NULL, '2026-12-08 00:28:58.245140', '2026-12-08 00:28:58.245140', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Rear Differential Fluid Exchange' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.5ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Rear Differential Fluid Exchange', 'Drivetrain', 0.5, NULL, '2026-12-08 00:28:58.266728', '2026-12-08 00:28:58.266728', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.6ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.5ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Wiper Transmission Assembly Replacement' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (7.3ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Wiper Transmission Assembly Replacement', 'Body/Electrical', 0.8, NULL, '2026-12-08 00:28:58.289507', '2026-12-08 00:28:58.289507', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (1.4ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Transmission Swap - Nissan Rogue (AWD)' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (5.2ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Transmission Swap - Nissan Rogue (AWD)', NULL, 14.3, NULL, '2026-12-08 00:28:58.315941', '2026-12-08 00:28:58.315941', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (4.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'GDI Fuel System Service' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.0ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('GDI Fuel System Service', 'Fuel System', 0.2, NULL, '2026-12-08 00:28:58.341428', '2026-12-08 00:28:58.341428', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.6ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Engine Air Filter' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (4.8ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Engine Air Filter', 'Maintenance', 0.5, NULL, '2026-12-08 00:28:58.364089', '2026-12-08 00:28:58.364089', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Load (0.7ms)[0m  [1m[34mSELECT "car_us_labor_times".* FROM "car_us_labor_times" WHERE "car_us_labor_times"."service" = 'Cabin Air Filter' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Create (6.3ms)[0m  [1m[32mINSERT INTO "car_us_labor_times" ("service", "category", "hours", "notes", "created_at", "updated_at", "make", "model", "year_start", "year_end", "engine_size", "generation") VALUES ('Cabin Air Filter', 'Maintenance', 0.2, NULL, '2026-12-08 00:28:58.385646', '2026-12-08 00:28:58.385646', NULL, NULL, NULL, NULL, NULL, NULL) RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::LaborTime Count (0.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "car_us_labor_times" /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000001' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.8ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000001' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000001' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (6.8ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000001', 2018, 'Honda', 'Civic', 'EX', '2.0L L4', 'CVT', 78000, '2026-12-08 00:28:58.503962', '2026-12-08 00:28:58.503962', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000002' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000002' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000002' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.4ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000002', 2015, 'Toyota', 'Camry', 'LE', '2.5L L4', 'Automatic', 134500, '2026-12-08 00:28:58.539603', '2026-12-08 00:28:58.539603', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000003' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000003' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000003' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.7ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000003', 2020, 'Ford', 'F-150', 'XLT', '2.7L V6 Turbo', 'Automatic 10-spd', 41200, '2026-12-08 00:28:58.572951', '2026-12-08 00:28:58.572951', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000004' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000004' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000004' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.6ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000004', 2012, 'Chevrolet', 'Silverado 1500', 'LT', '5.3L V8', 'Automatic', 198000, '2026-12-08 00:28:58.608018', '2026-12-08 00:28:58.608018', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000005' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000005' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000005' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.3ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000005', 2019, 'Subaru', 'Outback', 'Premium', '2.5L H4', 'CVT', 86000, '2026-12-08 00:28:58.642975', '2026-12-08 00:28:58.642975', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.8ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000006' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.7ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000006' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000006' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.3ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000006', 2016, 'Nissan', 'Altima', 'SV', '2.5L L4', 'CVT', 122000, '2026-12-08 00:28:58.675154', '2026-12-08 00:28:58.675154', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.6ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000007' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000007' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000007' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (4.4ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000007', 2017, 'Hyundai', 'Elantra', 'SE', '2.0L L4', 'Automatic', 96500, '2026-12-08 00:28:58.745057', '2026-12-08 00:28:58.745057', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000008' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000008' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000008' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (4.5ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000008', 2014, 'Jeep', 'Grand Cherokee', 'Laredo', '3.6L V6', 'Automatic', 145000, '2026-12-08 00:28:58.773790', '2026-12-08 00:28:58.773790', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000009' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.5ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000009' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000009' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.2ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000009', 2021, 'Mazda', 'CX-5', 'Touring', '2.5L L4', 'Automatic 6-spd', 38000, '2026-12-08 00:28:58.803292', '2026-12-08 00:28:58.803292', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000010' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (1.2ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000010' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000010' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (5.8ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000010', 2013, 'Volkswagen', 'Jetta', 'SE', '2.0L L4', 'Automatic', 167000, '2026-12-08 00:28:58.833591', '2026-12-08 00:28:58.833591', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000011' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (1.0ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000011' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000011' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (4.2ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000011', 2010, 'Ford', 'Escape', 'XLT', '2.5L L4', 'Automatic', 213000, '2026-12-08 00:28:58.864626', '2026-12-08 00:28:58.864626', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000012' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000012' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000012' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (4.7ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000012', 2019, 'Kia', 'Sorento', 'LX', '2.4L L4', 'Automatic', 71500, '2026-12-08 00:28:58.899878', '2026-12-08 00:28:58.899878', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000013' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000013' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000013' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (4.2ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000013', 2015, 'BMW', '328i', 'Base', '2.0L L4 Turbo', 'Automatic 8-spd', 142000, '2026-12-08 00:28:58.930056', '2026-12-08 00:28:58.930056', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000014' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.8ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000014' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000014' LIMIT 1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (4.5ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000014', 2018, 'Dodge', 'Journey', 'SE', '2.4L L4', 'Automatic', 109000, '2026-12-08 00:28:58.960138', '2026-12-08 00:28:58.960138', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000015' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.5ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."car_owner_id" = 1 AND "car_us_vehicles"."vin" = 'DEMO0000000000015' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCACHE CarUs::Vehicle Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_vehicles" WHERE "car_us_vehicles"."vin" = 'DEMO0000000000015' LIMIT 1[0m
+  [1m[36mTRANSACTION (1.6ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Create (7.1ms)[0m  [1m[32mINSERT INTO "car_us_vehicles" ("car_owner_id", "vin", "year", "make", "model", "trim", "engine_size", "transmission", "mileage", "created_at", "updated_at", "ai_specs", "ai_suggestions", "ai_plain_english", "ai_difficulty_notes", "last_lookup_at", "looked_up_by", "chat_messages", "ai_personality") VALUES (1, 'DEMO0000000000015', 2022, 'Toyota', 'RAV4', 'LE', '2.5L L4', 'Automatic 8-spd', 24500, '2026-12-08 00:28:58.990221', '2026-12-08 00:28:58.990221', NULL, NULL, NULL, NULL, NULL, NULL, NULL, '{}') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (5.7ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (3.0ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 1 AND "car_us_service_records"."description" = 'Oil change and tire rotation' AND "car_us_service_records"."service_date" = '2026-06-05' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (0.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 1 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (1.5ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (1, '2026-06-05', NULL, 'Oil change and tire rotation', 'Mason R.', NULL, '2026-12-08 00:28:59.055666', '2026-12-08 00:28:59.055666') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 1 AND "car_us_service_records"."description" = 'Front brake pad replacement' AND "car_us_service_records"."service_date" = '2026-06-09' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.2ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 1 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (1, '2026-06-09', NULL, 'Front brake pad replacement', 'Mason R.', NULL, '2026-12-08 00:28:59.080985', '2026-12-08 00:28:59.080985') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 2 AND "car_us_service_records"."description" = 'Coolant flush and thermostat replacement' AND "car_us_service_records"."service_date" = '2026-06-13' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.4ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 2 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.8ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (2, '2026-06-13', NULL, 'Coolant flush and thermostat replacement', 'Mason R.', NULL, '2026-12-08 00:28:59.105132', '2026-12-08 00:28:59.105132') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.5ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 3 AND "car_us_service_records"."description" = 'Cabin air filter and engine air filter replacement' AND "car_us_service_records"."service_date" = '2026-06-17' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.5ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 3 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.8ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (3, '2026-06-17', NULL, 'Cabin air filter and engine air filter replacement', 'Mason R.', NULL, '2026-12-08 00:28:59.130252', '2026-12-08 00:28:59.130252') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.6ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.8ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 4 AND "car_us_service_records"."description" = 'Front wheel bearing replacement, both sides' AND "car_us_service_records"."service_date" = '2026-06-21' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.2ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 4 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (4, '2026-06-21', NULL, 'Front wheel bearing replacement, both sides', 'Mason R.', NULL, '2026-12-08 00:28:59.153955', '2026-12-08 00:28:59.153955') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 5 AND "car_us_service_records"."description" = 'Oil change and multi-point inspection' AND "car_us_service_records"."service_date" = '2026-06-25' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.8ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 5 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (5, '2026-06-25', NULL, 'Oil change and multi-point inspection', 'Mason R.', NULL, '2026-12-08 00:28:59.177719', '2026-12-08 00:28:59.177719') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.1ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (1.1ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 5 AND "car_us_service_records"."description" = 'Rear brake rotor and pad replacement' AND "car_us_service_records"."service_date" = '2026-06-29' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.1ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 5 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (5, '2026-06-29', NULL, 'Rear brake rotor and pad replacement', 'Mason R.', NULL, '2026-12-08 00:28:59.200943', '2026-12-08 00:28:59.200943') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.5ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 6 AND "car_us_service_records"."description" = 'CVT fluid drain and fill' AND "car_us_service_records"."service_date" = '2026-07-03' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.2ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 6 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (6, '2026-07-03', NULL, 'CVT fluid drain and fill', 'Mason R.', NULL, '2026-12-08 00:28:59.226089', '2026-12-08 00:28:59.226089') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 7 AND "car_us_service_records"."description" = 'Battery replacement and alternator test' AND "car_us_service_records"."service_date" = '2026-07-07' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.9ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 7 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (7, '2026-07-07', NULL, 'Battery replacement and alternator test', 'Mason R.', NULL, '2026-12-08 00:28:59.249828', '2026-12-08 00:28:59.249828') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.5ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 8 AND "car_us_service_records"."description" = 'Transfer case fluid service' AND "car_us_service_records"."service_date" = '2026-07-11' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.1ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 8 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.9ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (8, '2026-07-11', NULL, 'Transfer case fluid service', 'Mason R.', NULL, '2026-12-08 00:28:59.274293', '2026-12-08 00:28:59.274293') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 9 AND "car_us_service_records"."description" = 'Oil change and wiper blade replacement' AND "car_us_service_records"."service_date" = '2026-07-15' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.9ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 9 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (9, '2026-07-15', NULL, 'Oil change and wiper blade replacement', 'Mason R.', NULL, '2026-12-08 00:28:59.299009', '2026-12-08 00:28:59.299009') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.5ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 10 AND "car_us_service_records"."description" = 'Spark plug replacement, all 4 cylinders' AND "car_us_service_records"."service_date" = '2026-07-19' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (4.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 10 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.8ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (10, '2026-07-19', NULL, 'Spark plug replacement, all 4 cylinders', 'Mason R.', NULL, '2026-12-08 00:28:59.324572', '2026-12-08 00:28:59.324572') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.7ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 11 AND "car_us_service_records"."description" = 'Starter motor replacement' AND "car_us_service_records"."service_date" = '2026-07-23' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.3ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 11 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (11, '2026-07-23', NULL, 'Starter motor replacement', 'Mason R.', NULL, '2026-12-08 00:28:59.351414', '2026-12-08 00:28:59.351414') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 12 AND "car_us_service_records"."description" = 'Oil change and tire rotation' AND "car_us_service_records"."service_date" = '2026-07-27' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (7.0ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 12 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (12, '2026-07-27', NULL, 'Oil change and tire rotation', 'Mason R.', NULL, '2026-12-08 00:28:59.380420', '2026-12-08 00:28:59.380420') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (3.5ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 13 AND "car_us_service_records"."description" = 'Coolant expansion tank replacement and system burp' AND "car_us_service_records"."service_date" = '2026-07-31' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 13 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (13, '2026-07-31', NULL, 'Coolant expansion tank replacement and system burp', 'Mason R.', NULL, '2026-12-08 00:28:59.411155', '2026-12-08 00:28:59.411155') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.4ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 14 AND "car_us_service_records"."description" = 'Front strut and spring assembly replacement, both sides' AND "car_us_service_records"."service_date" = '2026-08-04' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.3ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 14 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (2.1ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (14, '2026-08-04', NULL, 'Front strut and spring assembly replacement, both sides', 'Mason R.', NULL, '2026-12-08 00:28:59.438842', '2026-12-08 00:28:59.438842') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.7ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 15 AND "car_us_service_records"."description" = 'Multi-point inspection, vehicle in for first service' AND "car_us_service_records"."service_date" = '2026-08-08' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (5.8ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 15 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (15, '2026-08-08', NULL, 'Multi-point inspection, vehicle in for first service', 'Mason R.', NULL, '2026-12-08 00:28:59.467983', '2026-12-08 00:28:59.467983') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 3 AND "car_us_service_records"."description" = 'Brake fluid flush' AND "car_us_service_records"."service_date" = '2026-08-12' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (11.1ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 3 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.6ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (3, '2026-08-12', NULL, 'Brake fluid flush', 'Mason R.', NULL, '2026-12-08 00:28:59.516738', '2026-12-08 00:28:59.516738') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.3ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (1.2ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 4 AND "car_us_service_records"."description" = 'A/C system performance check' AND "car_us_service_records"."service_date" = '2026-08-16' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (6.6ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 4 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.8ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (4, '2026-08-16', NULL, 'A/C system performance check', 'Mason R.', NULL, '2026-12-08 00:28:59.626885', '2026-12-08 00:28:59.626885') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (5.0ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Load (0.6ms)[0m  [1m[34mSELECT "car_us_service_records".* FROM "car_us_service_records" WHERE "car_us_service_records"."vehicle_id" = 8 AND "car_us_service_records"."description" = 'Power steering fluid flush' AND "car_us_service_records"."service_date" = '2026-08-20' LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='CarusApp'*/[0m
+  [1m[36mCarUs::Vehicle Load (6.0ms)[0m  [1m[34mSELECT "car_us_vehicles".* FROM "car_us_vehicles" WHERE "car_us_vehicles"."id" = 8 LIMIT 1 /*application='CarusApp'*/[0m
+  [1m[36mCarUs::ServiceRecord Create (0.7ms)[0m  [1m[32mINSERT INTO "car_us_service_records" ("vehicle_id", "service_date", "mileage", "description", "technician_name", "cost", "created_at", "updated_at") VALUES (8, '2026-08-20', NULL, 'Power steering fluid flush', 'Mason R.', NULL, '2026-12-08 00:28:59.664616', '2026-12-08 00:28:59.664616') RETURNING "id" /*application='CarusApp'*/[0m
+  [1m[36mTRANSACTION (2.9ms)[0m  [1m[35mCOMMIT /*application='CarusApp'*/[0m
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+Started GET "/" for 127.0.0.1 at 2026-12-07 19:29:17 -0500
+Processing by CarUs::PagesController#home as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/home.html.erb within layouts/car_us/car_owner
+  [1m[36mCarUs::Shop Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_shops" WHERE "car_us_shops"."active" = TRUE LIMIT 1 /*action='home',application='CarusApp',controller='pages'*/[0m
+  ↳ app/views/car_us/pages/home.html.erb:159
+  Rendered car_us/pages/home.html.erb within layouts/car_us/car_owner (Duration: 6.2ms | GC: 0.0ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 14.4ms | GC: 0.3ms)
+Completed 200 OK in 33ms (Views: 16.0ms | ActiveRecord: 3.1ms (1 query, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/waypoint" for 127.0.0.1 at 2026-12-07 19:29:18 -0500
+Processing by WaypointController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering waypoint/index.html.erb within layouts/application
+  Rendered shared/_workbench_nav.html.erb (Duration: 1.3ms | GC: 0.0ms)
+  Rendered waypoint/_channel_header.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered waypoint/_welcome.html.erb (Duration: 2.1ms | GC: 0.0ms)
+  Rendered waypoint/index.html.erb within layouts/application (Duration: 10.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.6ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 14ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (undefined method 'lab_path' for an instance of #<Class:0x00007fe23367fdc8>)
+Caused by: NoMethodError (undefined method 'lab_path' for an instance of #<Class:0x00007fe23367fdc8>)
+
+Information for: ActionView::Template::Error (undefined method 'lab_path' for an instance of #<Class:0x00007fe23367fdc8>):
+    52:               <span class="text-base shrink-0">💼</span>
+    53:               <div>
+    54:                 <span class="text-zinc-100 font-medium">Hire me to build or adapt it</span> — <%= link_to "Lab contact form", lab_path(anchor: "contact"), class: "text-[#00A8FC] hover:underline", data: { turbo_frame: "_top" } %>
+    55:                 <div class="text-zinc-400 text-[12px] mt-0.5">Waypoint is part of the Rogue Media Lab product line. Custom build, hosted, or adapted to your shop's workflow.</div>
+    56:               </div>
+    57:             </div>
+    58:           </div>
+  
+app/views/waypoint/_welcome.html.erb:55
+app/views/waypoint/index.html.erb:201
+app/views/waypoint/index.html.erb:198
+
+Information for cause: NoMethodError (undefined method 'lab_path' for an instance of #<Class:0x00007fe23367fdc8>):
+  
+app/views/waypoint/_welcome.html.erb:55
+app/views/waypoint/index.html.erb:201
+app/views/waypoint/index.html.erb:198
+Started GET "/waypoint/app" for 127.0.0.1 at 2026-12-07 19:29:18 -0500
+Processing by WaypointController#app as */*
+  [1m[36mCarUs::Shop Load (0.7ms)[0m  [1m[34mSELECT "car_us_shops".* FROM "car_us_shops" ORDER BY "car_us_shops"."id" ASC LIMIT 1 /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/controllers/waypoint_controller.rb:44:in 'WaypointController#app'
+  [1m[36mWaypointJob Sum (2.3ms)[0m  [1m[34mSELECT SUM("waypoint_jobs"."total") FROM "waypoint_jobs" WHERE "waypoint_jobs"."status" = 'paid' /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/models/waypoint_job.rb:34:in 'WaypointJob.collected_total'
+  [1m[36mWaypointJob Sum (1.0ms)[0m  [1m[34mSELECT SUM("waypoint_jobs"."total") FROM "waypoint_jobs" WHERE "waypoint_jobs"."status" IN ('quoted', 'done') /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/models/waypoint_job.rb:38:in 'WaypointJob.outstanding_total'
+  [1m[36mWaypointJob Count (0.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "waypoint_jobs" WHERE "waypoint_jobs"."status" = 'paid' /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/controllers/waypoint_controller.rb:49:in 'WaypointController#app'
+  [1m[36mWaypointJob Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "waypoint_jobs" /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/controllers/waypoint_controller.rb:50:in 'WaypointController#app'
+  Rendering layout layouts/application.html.erb
+  Rendering waypoint/app.html.erb within layouts/application
+  Rendered waypoint/_app_capture.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  [1m[36mWaypointJob Load (1.1ms)[0m  [1m[34mSELECT "waypoint_jobs".* FROM "waypoint_jobs" WHERE "waypoint_jobs"."created_at" BETWEEN '2026-12-08 00:00:00' AND '2026-12-08 23:59:59.999999' ORDER BY "waypoint_jobs"."created_at" DESC /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/views/waypoint/_app_today.html.erb:5
+  Rendered waypoint/_app_today.html.erb (Duration: 19.1ms | GC: 0.5ms)
+  Rendered waypoint/_app_specs.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  [1m[36mWaypointJob Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "waypoint_jobs" LIMIT 1 /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/views/waypoint/_app_money.html.erb:31
+  Rendered waypoint/_app_money.html.erb (Duration: 4.9ms | GC: 0.0ms)
+  Rendered waypoint/app.html.erb within layouts/application (Duration: 30.8ms | GC: 0.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 33.9ms | GC: 0.5ms)
+Completed 200 OK in 74ms (Views: 33.6ms | ActiveRecord: 11.1ms (7 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/carus" for 127.0.0.1 at 2026-12-07 19:29:18 -0500
+Processing by CarUs::PagesController#home as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/home.html.erb within layouts/car_us/car_owner
+  [1m[36mCarUs::Shop Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_shops" WHERE "car_us_shops"."active" = TRUE LIMIT 1 /*action='home',application='CarusApp',controller='pages'*/[0m
+  ↳ app/views/car_us/pages/home.html.erb:159
+  Rendered car_us/pages/home.html.erb within layouts/car_us/car_owner (Duration: 4.8ms | GC: 0.0ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 7.3ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 8.3ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/carus/manager" for 127.0.0.1 at 2026-12-07 19:29:18 -0500
+Processing by CarUs::Manager::DashboardController#index as */*
+Completed 401 Unauthorized in 11ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/carus/onboarding/chat" for 127.0.0.1 at 2026-12-07 19:29:18 -0500
+Processing by CarUs::OnboardingController#chat as */*
+Completed 401 Unauthorized in 3ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/carus/manager" for 127.0.0.1 at 2026-12-07 19:29:18 -0500
+Processing by CarUs::Manager::DashboardController#index as */*
+Completed 401 Unauthorized in 2ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+Started GET "/waypoint" for 127.0.0.1 at 2026-12-07 19:29:46 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='CarusApp'*/[0m
+Processing by WaypointController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering waypoint/index.html.erb within layouts/application
+  Rendered shared/_workbench_nav.html.erb (Duration: 1.8ms | GC: 0.0ms)
+  Rendered waypoint/_channel_header.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  Rendered waypoint/_welcome.html.erb (Duration: 4.5ms | GC: 0.0ms)
+  Rendered waypoint/index.html.erb within layouts/application (Duration: 15.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 16.3ms | GC: 0.0ms)
+Completed 500 Internal Server Error in 44ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionView::Template::Error (undefined method 'lab_path' for an instance of #<Class:0x00007f2c9ada71e0>)
+Caused by: NoMethodError (undefined method 'lab_path' for an instance of #<Class:0x00007f2c9ada71e0>)
+
+Information for: ActionView::Template::Error (undefined method 'lab_path' for an instance of #<Class:0x00007f2c9ada71e0>):
+    52:               <span class="text-base shrink-0">💼</span>
+    53:               <div>
+    54:                 <span class="text-zinc-100 font-medium">Hire me to build or adapt it</span> — <%= link_to "Lab contact form", lab_path(anchor: "contact"), class: "text-[#00A8FC] hover:underline", data: { turbo_frame: "_top" } %>
+    55:                 <div class="text-zinc-400 text-[12px] mt-0.5">Waypoint is part of the Rogue Media Lab product line. Custom build, hosted, or adapted to your shop's workflow.</div>
+    56:               </div>
+    57:             </div>
+    58:           </div>
+  
+app/views/waypoint/_welcome.html.erb:55
+app/views/waypoint/index.html.erb:201
+app/views/waypoint/index.html.erb:198
+
+Information for cause: NoMethodError (undefined method 'lab_path' for an instance of #<Class:0x00007f2c9ada71e0>):
+  
+app/views/waypoint/_welcome.html.erb:55
+app/views/waypoint/index.html.erb:201
+app/views/waypoint/index.html.erb:198
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.
+Started GET "/" for 127.0.0.1 at 2026-12-07 19:30:44 -0500
+Processing by CarUs::PagesController#home as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/home.html.erb within layouts/car_us/car_owner
+  [1m[36mCarUs::Shop Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_shops" WHERE "car_us_shops"."active" = TRUE LIMIT 1 /*action='home',application='CarusApp',controller='pages'*/[0m
+  ↳ app/views/car_us/pages/home.html.erb:159
+  Rendered car_us/pages/home.html.erb within layouts/car_us/car_owner (Duration: 9.4ms | GC: 0.0ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 1.2ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 33.2ms | GC: 0.0ms)
+Completed 200 OK in 91ms (Views: 35.5ms | ActiveRecord: 23.8ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/waypoint" for 127.0.0.1 at 2026-12-07 19:30:44 -0500
+Processing by WaypointController#index as */*
+  Rendering layout layouts/application.html.erb
+  Rendering waypoint/index.html.erb within layouts/application
+  Rendered shared/_workbench_nav.html.erb (Duration: 2.0ms | GC: 0.0ms)
+  Rendered waypoint/_channel_header.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  Rendered waypoint/_welcome.html.erb (Duration: 0.9ms | GC: 0.0ms)
+  Rendered waypoint/index.html.erb within layouts/application (Duration: 9.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.8ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 16.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/waypoint/app" for 127.0.0.1 at 2026-12-07 19:30:44 -0500
+Processing by WaypointController#app as */*
+  [1m[36mCarUs::Shop Load (1.3ms)[0m  [1m[34mSELECT "car_us_shops".* FROM "car_us_shops" ORDER BY "car_us_shops"."id" ASC LIMIT 1 /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/controllers/waypoint_controller.rb:44:in 'WaypointController#app'
+  [1m[36mWaypointJob Sum (1.9ms)[0m  [1m[34mSELECT SUM("waypoint_jobs"."total") FROM "waypoint_jobs" WHERE "waypoint_jobs"."status" = 'paid' /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/models/waypoint_job.rb:34:in 'WaypointJob.collected_total'
+  [1m[36mWaypointJob Sum (1.2ms)[0m  [1m[34mSELECT SUM("waypoint_jobs"."total") FROM "waypoint_jobs" WHERE "waypoint_jobs"."status" IN ('quoted', 'done') /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/models/waypoint_job.rb:38:in 'WaypointJob.outstanding_total'
+  [1m[36mWaypointJob Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "waypoint_jobs" WHERE "waypoint_jobs"."status" = 'paid' /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/controllers/waypoint_controller.rb:49:in 'WaypointController#app'
+  [1m[36mWaypointJob Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "waypoint_jobs" /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/controllers/waypoint_controller.rb:50:in 'WaypointController#app'
+  Rendering layout layouts/application.html.erb
+  Rendering waypoint/app.html.erb within layouts/application
+  Rendered waypoint/_app_capture.html.erb (Duration: 0.7ms | GC: 0.0ms)
+  [1m[36mWaypointJob Load (1.1ms)[0m  [1m[34mSELECT "waypoint_jobs".* FROM "waypoint_jobs" WHERE "waypoint_jobs"."created_at" BETWEEN '2026-12-08 00:00:00' AND '2026-12-08 23:59:59.999999' ORDER BY "waypoint_jobs"."created_at" DESC /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/views/waypoint/_app_today.html.erb:5
+  Rendered waypoint/_app_today.html.erb (Duration: 37.1ms | GC: 25.5ms)
+  Rendered waypoint/_app_specs.html.erb (Duration: 0.6ms | GC: 0.0ms)
+  [1m[36mWaypointJob Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "waypoint_jobs" LIMIT 1 /*action='app',application='CarusApp',controller='waypoint'*/[0m
+  ↳ app/views/waypoint/_app_money.html.erb:31
+  Rendered waypoint/_app_money.html.erb (Duration: 5.2ms | GC: 0.0ms)
+  Rendered waypoint/app.html.erb within layouts/application (Duration: 50.1ms | GC: 25.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 52.3ms | GC: 25.5ms)
+Completed 200 OK in 91ms (Views: 51.8ms | ActiveRecord: 13.2ms (7 queries, 0 cached) | GC: 25.5ms)
+
+
+Started GET "/carus" for 127.0.0.1 at 2026-12-07 19:30:44 -0500
+Processing by CarUs::PagesController#home as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/home.html.erb within layouts/car_us/car_owner
+  [1m[36mCarUs::Shop Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "car_us_shops" WHERE "car_us_shops"."active" = TRUE LIMIT 1 /*action='home',application='CarusApp',controller='pages'*/[0m
+  ↳ app/views/car_us/pages/home.html.erb:159
+  Rendered car_us/pages/home.html.erb within layouts/car_us/car_owner (Duration: 6.5ms | GC: 1.0ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 9.2ms | GC: 1.0ms)
+Completed 200 OK in 13ms (Views: 9.3ms | ActiveRecord: 1.1ms (1 query, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/carus/welcome" for 127.0.0.1 at 2026-12-07 19:30:44 -0500
+Processing by CarUs::PagesController#welcome as */*
+  Rendering layout layouts/car_us/car_owner.html.erb
+  Rendering car_us/pages/welcome.html.erb within layouts/car_us/car_owner
+  Rendered car_us/pages/welcome.html.erb within layouts/car_us/car_owner (Duration: 1.8ms | GC: 0.0ms)
+  Rendered shared/_flash_notice.html.erb (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/car_us/car_owner.html.erb (Duration: 4.2ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+

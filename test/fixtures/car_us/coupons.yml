@@ -1,0 +1,11 @@
+habibi_coupon:
+  shop: habibi
+  code: SAVE20
+  description: 20% off any service
+  expires_at: <%= 30.days.from_now %>
+
+generic_coupon:
+  shop:
+  code: WELCOME10
+  description: $10 off your first visit
+  expires_at:

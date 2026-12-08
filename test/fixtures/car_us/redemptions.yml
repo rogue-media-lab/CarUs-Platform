@@ -1,0 +1,6 @@
+redemption_one:
+  redeemable: brake_deal (CarUs::FlashAlert)
+  car_owner: mason
+  shop: habibi
+  technician: habibi_tech
+  redeemed_at: <%= 1.hour.ago %>

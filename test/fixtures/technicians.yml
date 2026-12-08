@@ -1,0 +1,9 @@
+habibi_tech:
+  email: habibi@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Technician, "password123") %>
+  shop: habibi
+
+speedee_tech:
+  email: speedee@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Technician, "password123") %>
+  shop: speedee
