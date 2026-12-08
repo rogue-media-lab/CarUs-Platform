@@ -68,3 +68,5 @@ group :test do
 end
 
 gem "devise", "~> 5.0"
+
+gem "sqlite3", "~> 2.10", group: :development
