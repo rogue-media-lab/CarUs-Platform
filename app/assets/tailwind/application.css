@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+@theme {
+  --color-carus-black: #0D0D0D;
+  --color-carus-panel: #141414;
+  --color-carus-field: #1A1A1A;
+  --color-carus-green: #0FB900;
+  --color-carus-border: #FFFFFF14;
+  --color-carus-text-muted: #FFFFFF4D;
+  --color-carus-text-dim: #FFFFFF33;
+
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+@variant dark (.dark &);
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+button {
+  cursor: pointer;
+}
