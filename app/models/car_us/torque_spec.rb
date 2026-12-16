@@ -8,7 +8,9 @@ class CarUs::TorqueSpec < ApplicationRecord
   CONFIDENCE_LEVELS = %w[verified_on_vehicle corroborated single_source].freeze
 
   validates :component, :fastener, :value, :unit, presence: true
-  validates :component, uniqueness: { scope: :fastener }
+  # component_code joins the key: the same fastener name recurs across
+  # platforms with different values (7 collisions in the import source).
+  validates :component, uniqueness: { scope: [:fastener, :component_code] }
 
   scope :for_component, ->(name) { where("component ILIKE ?", "%#{name}%") }
 end

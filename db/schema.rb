@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_030944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,6 +78,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.index ["shop_id"], name: "index_car_owners_on_shop_id"
   end
 
+  create_table "car_us_battery_groups", force: :cascade do |t|
+    t.string "group_code", null: false
+    t.string "alt_codes"
+    t.string "bci_group"
+    t.string "technology"
+    t.decimal "length_in", precision: 5, scale: 2
+    t.decimal "width_in", precision: 5, scale: 2
+    t.decimal "height_in", precision: 5, scale: 2
+    t.string "terminal_layout"
+    t.string "hold_down"
+    t.text "notes"
+    t.datetime "created_at", null: false
+  end
+
+  create_table "car_us_battery_specs", force: :cascade do |t|
+    t.integer "year"
+    t.string "make"
+    t.string "model"
+    t.string "engine_size"
+    t.string "engine_code"
+    t.string "group_code"
+    t.integer "cca"
+    t.string "technology"
+    t.boolean "agm_required"
+    t.text "sources"
+    t.string "confidence"
+    t.boolean "verified_on_vehicle", default: false, null: false
+    t.text "notes"
+    t.string "researched_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["make", "model", "year"], name: "index_car_us_battery_specs_on_make_and_model_and_year"
+  end
+
   create_table "car_us_booking_requests", force: :cascade do |t|
     t.bigint "vehicle_id", null: false
     t.string "service_type"
@@ -128,6 +162,85 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.index ["shop_id"], name: "index_car_us_coupons_on_shop_id"
   end
 
+  create_table "car_us_differential_specs", force: :cascade do |t|
+    t.integer "year"
+    t.string "make", null: false
+    t.string "model", null: false
+    t.string "engine_size"
+    t.string "axle_code"
+    t.string "axle_size"
+    t.string "position"
+    t.string "variant"
+    t.boolean "limited_slip", default: false, null: false
+    t.string "fluid_weight"
+    t.string "fluid_spec"
+    t.boolean "synthetic_required", default: false, null: false
+    t.string "capacity_pints"
+    t.string "friction_modifier"
+    t.boolean "add_modifier_first"
+    t.decimal "fill_plug_torque_ft_lb", precision: 8, scale: 2
+    t.text "sources"
+    t.string "confidence"
+    t.boolean "verified_on_vehicle", default: false, null: false
+    t.text "notes"
+    t.string "researched_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["axle_code"], name: "index_car_us_differential_specs_on_axle_code"
+    t.index ["make", "model", "year"], name: "index_car_us_differential_specs_on_make_and_model_and_year"
+  end
+
+  create_table "car_us_dtc_codes", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "manufacturer"
+    t.text "description"
+    t.string "system"
+    t.text "notes"
+    t.string "source"
+    t.string "confidence"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_car_us_dtc_codes_on_code"
+  end
+
+  create_table "car_us_dtc_events", force: :cascade do |t|
+    t.bigint "vehicle_id"
+    t.bigint "service_job_id"
+    t.string "code"
+    t.string "manufacturer"
+    t.date "occurred_on"
+    t.string "status"
+    t.text "symptoms"
+    t.text "outcome"
+    t.boolean "resolved"
+    t.string "component_type"
+    t.string "component_code"
+    t.string "source"
+    t.datetime "created_at", null: false
+    t.index ["service_job_id"], name: "index_car_us_dtc_events_on_service_job_id"
+    t.index ["vehicle_id"], name: "index_car_us_dtc_events_on_vehicle_id"
+  end
+
+  create_table "car_us_engine_config_ranges", force: :cascade do |t|
+    t.string "make", null: false
+    t.string "model", null: false
+    t.string "engine_code"
+    t.string "displacement"
+    t.string "cylinders"
+    t.string "chassis"
+    t.integer "year_start", null: false
+    t.integer "year_end"
+    t.string "market", default: "US"
+    t.string "source"
+    t.boolean "us_market_checked", default: false, null: false
+    t.string "confidence"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["engine_code"], name: "index_car_us_engine_config_ranges_on_engine_code"
+    t.index ["make", "model"], name: "index_car_us_engine_config_ranges_on_make_and_model"
+  end
+
   create_table "car_us_flash_alerts", force: :cascade do |t|
     t.bigint "shop_id", null: false
     t.bigint "technician_id", null: false
@@ -144,6 +257,45 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.index ["technician_id"], name: "index_car_us_flash_alerts_on_technician_id"
   end
 
+  create_table "car_us_fluid_applications", force: :cascade do |t|
+    t.string "make", null: false
+    t.string "model", null: false
+    t.string "years"
+    t.string "transmission_type"
+    t.string "oem_fluid_spec", null: false
+    t.string "oem_fluid_canonical"
+    t.string "source_product"
+    t.string "source_vendor", null: false
+    t.text "sources"
+    t.string "confidence", default: "unverified"
+    t.datetime "researched_at"
+    t.string "researched_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["make", "model"], name: "index_car_us_fluid_applications_on_make_and_model"
+    t.index ["oem_fluid_spec"], name: "index_car_us_fluid_applications_on_oem_fluid_spec"
+  end
+
+  create_table "car_us_fluid_specs", force: :cascade do |t|
+    t.string "transmission_code", null: false
+    t.string "oem_fluid_spec", null: false
+    t.string "oem_fluid_canonical"
+    t.string "fluid_kind"
+    t.string "total_fill"
+    t.string "service_fill"
+    t.string "context"
+    t.text "sources"
+    t.text "source_vendors"
+    t.string "confidence", default: "unverified"
+    t.boolean "verified_on_vehicle", default: false, null: false
+    t.datetime "researched_at"
+    t.string "researched_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["oem_fluid_spec"], name: "index_car_us_fluid_specs_on_oem_fluid_spec"
+    t.index ["transmission_code"], name: "index_car_us_fluid_specs_on_transmission_code"
+  end
+
   create_table "car_us_job_parts", force: :cascade do |t|
     t.bigint "service_job_id", null: false
     t.string "name", null: false
@@ -157,6 +309,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.text "notes"
     t.datetime "deleted_at"
     t.index ["service_job_id"], name: "index_car_us_job_parts_on_service_job_id"
+  end
+
+  create_table "car_us_job_time_entries", force: :cascade do |t|
+    t.bigint "service_job_id", null: false
+    t.string "technician_name"
+    t.text "task_description"
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.decimal "duration_minutes", precision: 8, scale: 2
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.index ["service_job_id"], name: "index_car_us_job_time_entries_on_service_job_id"
   end
 
   create_table "car_us_labor_times", force: :cascade do |t|
@@ -211,6 +375,43 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.string "confidence"
     t.text "source"
     t.index ["oem_number", "brand"], name: "idx_cross_refs_on_oem_and_brand", unique: true
+  end
+
+  create_table "car_us_photos", force: :cascade do |t|
+    t.string "photo_type", null: false
+    t.string "reference_type"
+    t.bigint "reference_id"
+    t.string "file_path"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.index ["reference_type", "reference_id"], name: "index_car_us_photos_on_reference_type_and_reference_id"
+  end
+
+  create_table "car_us_plate_histories", force: :cascade do |t|
+    t.bigint "vehicle_id"
+    t.string "plate"
+    t.string "state"
+    t.date "observed_on"
+    t.string "source"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.index ["plate"], name: "index_car_us_plate_histories_on_plate"
+    t.index ["vehicle_id"], name: "index_car_us_plate_histories_on_vehicle_id"
+  end
+
+  create_table "car_us_procedures", force: :cascade do |t|
+    t.bigint "service_job_id", null: false
+    t.integer "step_number"
+    t.string "title"
+    t.text "description"
+    t.decimal "time_estimate_minutes", precision: 6, scale: 1
+    t.string "difficulty"
+    t.text "tools_needed"
+    t.text "pain_points"
+    t.text "tips"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["service_job_id"], name: "index_car_us_procedures_on_service_job_id"
   end
 
   create_table "car_us_redemptions", force: :cascade do |t|
@@ -303,6 +504,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.index ["shop_id"], name: "index_car_us_services_on_shop_id"
   end
 
+  create_table "car_us_shop_inventories", force: :cascade do |t|
+    t.string "brand"
+    t.string "part_number", null: false
+    t.integer "quantity"
+    t.string "shelf"
+    t.datetime "observed_at"
+    t.string "source"
+    t.index ["brand", "part_number"], name: "index_car_us_shop_inventories_on_brand_and_part_number"
+  end
+
   create_table "car_us_shop_parts", force: :cascade do |t|
     t.bigint "shop_id", null: false
     t.bigint "vehicle_template_id"
@@ -332,6 +543,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.boolean "auto_update_parts", default: false, null: false
   end
 
+  create_table "car_us_tickets", force: :cascade do |t|
+    t.string "ticket_number"
+    t.bigint "vehicle_id"
+    t.date "opened_date"
+    t.integer "mileage"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["vehicle_id"], name: "index_car_us_tickets_on_vehicle_id"
+  end
+
   create_table "car_us_torque_specs", force: :cascade do |t|
     t.string "component", null: false
     t.string "fastener", null: false
@@ -344,8 +566,54 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["component", "fastener"], name: "index_car_us_torque_specs_on_component_and_fastener", unique: true
+    t.string "component_code"
+    t.string "fastener_size"
+    t.integer "quantity"
+    t.index ["component", "fastener", "component_code"], name: "idx_torque_specs_on_component_fastener_code", unique: true
     t.index ["component"], name: "index_car_us_torque_specs_on_component"
+    t.index ["component_code"], name: "index_car_us_torque_specs_on_component_code"
+  end
+
+  create_table "car_us_transmission_aliases", force: :cascade do |t|
+    t.string "alias_code", null: false
+    t.string "canonical_code", null: false
+    t.string "relationship", null: false
+    t.string "maker"
+    t.text "notes"
+    t.text "sources"
+    t.text "source_vendors"
+    t.string "confidence", default: "unverified"
+    t.datetime "researched_at"
+    t.string "researched_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["alias_code", "canonical_code", "relationship"], name: "idx_on_alias_code_canonical_code_relationship_127232c37f", unique: true
+  end
+
+  create_table "car_us_transmission_specs", force: :cascade do |t|
+    t.integer "year", null: false
+    t.string "make", null: false
+    t.string "model", null: false
+    t.string "trim"
+    t.string "engine_size"
+    t.string "engine_code"
+    t.string "transmission", null: false
+    t.string "transmission_fluid"
+    t.string "transmission_fluid_qty"
+    t.string "service_fill_qty"
+    t.string "fill_basis"
+    t.string "filter_part"
+    t.string "filter_oem"
+    t.decimal "pan_drain_plug_torque_ft_lb", precision: 8, scale: 2
+    t.jsonb "additional_specs"
+    t.string "confidence"
+    t.text "sources"
+    t.boolean "verified_on_vehicle", default: false, null: false
+    t.datetime "researched_at"
+    t.string "researched_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["make", "model", "year", "transmission"], name: "idx_on_make_model_year_transmission_e5683b6e90"
   end
 
   create_table "car_us_vehicle_templates", force: :cascade do |t|
@@ -362,7 +630,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.string "oil_filter_oem"
     t.string "cabin_air_filter_oem"
     t.string "engine_air_filter_oem"
-    t.integer "drain_plug_torque_ft_lbs"
+    t.decimal "drain_plug_torque_ft_lbs", precision: 8, scale: 2
     t.string "spark_plug_spec"
     t.string "tire_size"
     t.integer "tire_pressure_f"
@@ -373,7 +641,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_213309) do
     t.bigint "verified_by_shop_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["make", "model", "year", "engine_size"], name: "idx_vehicle_templates_on_make_model_year_engine", unique: true
+    t.string "oil_filter_part"
+    t.text "oil_reset_instructions"
+    t.text "additional_specs"
+    t.jsonb "filters_json"
+    t.string "confidence"
+    t.text "sources"
+    t.boolean "verified_on_vehicle", default: false, null: false
+    t.datetime "researched_at"
+    t.string "researched_by"
+    t.string "engine_code"
+    t.string "engine_vin_digit"
+    t.string "engine_code_candidates"
+    t.string "engine_code_status"
+    t.string "engine_displacement"
+    t.string "engine_cylinders"
+    t.string "engine_identity"
+    t.string "engine_split"
+    t.jsonb "engine_split_detail"
+    t.boolean "needs_reverify", default: false, null: false
+    t.index ["make", "model", "year", "engine_size", "engine_code"], name: "idx_vehicle_templates_on_identity", unique: true
     t.index ["verified_by_shop_id"], name: "index_car_us_vehicle_templates_on_verified_by_shop_id"
   end
 

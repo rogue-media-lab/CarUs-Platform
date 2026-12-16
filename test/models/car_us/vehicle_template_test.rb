@@ -113,13 +113,27 @@ class CarUs::VehicleTemplateTest < ActiveSupport::TestCase
 
   # ── Uniqueness ───────────────────────────────────────────
 
-  test "unique index prevents duplicate make/model/year/engine" do
+  test "unique index prevents duplicate identity (same engine_code)" do
+    @civic.engine_code = "K20C1"
     @civic.save!
 
     duplicate = CarUs::VehicleTemplate.new(
       make: "Honda", model: "Civic", year: 2018, engine_size: "2.0L I4",
-      source: "ai_generated"
+      engine_code: "K20C1", source: "ai_generated"
     )
     assert_raises(ActiveRecord::RecordNotUnique) { duplicate.save(validate: false) }
+  end
+
+  test "different engine_code on same make/model/year/engine_size is allowed" do
+    @civic.engine_code = "K20C1"
+    @civic.save!
+
+    # Two engines can share make/model/year/engine_size - the engine-identity
+    # block (engine_code) joined the unique key with the Waypoint Tier-3 import.
+    other_engine = CarUs::VehicleTemplate.new(
+      make: "Honda", model: "Civic", year: 2018, engine_size: "2.0L I4",
+      engine_code: "P3H-M1", source: "ai_generated"
+    )
+    assert_nothing_raised { other_engine.save!(validate: false) }
   end
 end
