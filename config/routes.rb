@@ -99,6 +99,7 @@ Rails.application.routes.draw do
   # Waypoint — shop-floor tech assistant (demo; agent lives on Thinkpad)
   # =====================================================================
   get "waypoint", to: "waypoint#index", as: :waypoint
+  get "waypoint/demo", to: "waypoint#demo", as: :waypoint_demo
   get "waypoint/app", to: "waypoint#app", as: :waypoint_app
   get "waypoint/estimate", to: "waypoint#estimate", as: :waypoint_estimate
   post "waypoint/capture", to: "waypoint#capture", as: :waypoint_capture

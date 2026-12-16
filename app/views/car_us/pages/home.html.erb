@@ -1,5 +1,41 @@
 <%# CarUs landing page — your car is talking %>
+<% content_for(:title) { "CarUs — Rogue Media Lab" } %>
 <div class="w-full mx-auto min-h-screen bg-carus-black font-montserrat text-white">
+
+  <%# ── Rogue Media Lab brand strip — one platform, two doors ── %>
+  <div class="border-b border-carus-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <span class="text-[11px] font-bold tracking-[0.28em] text-white/40 uppercase">Rogue Media Lab</span>
+      <div class="flex items-center gap-4 text-[10px] font-mono uppercase tracking-widest">
+        <span class="flex items-center gap-1.5 text-white/60"><span class="w-1.5 h-1.5 rounded-full bg-carus-green"></span>CarUs</span>
+        <%= link_to waypoint_path, class: "flex items-center gap-1.5 text-white/60 hover:text-white transition" do %>
+          <span class="w-1.5 h-1.5 rounded-full bg-waypoint-steel"></span>Waypoint
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <%# ── Two doors — driver or tech ── %>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-carus-green/20 bg-carus-green/5 p-6">
+        <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-carus-green">
+          <span class="w-1.5 h-1.5 rounded-full bg-carus-green"></span> For drivers · CarUs
+        </div>
+        <p class="mt-3 text-xl font-bold">I drive my car.</p>
+        <p class="mt-1 text-sm text-white/50">Its history, its needs, its voice — in your pocket.</p>
+        <a href="#how-it-works" class="mt-4 inline-block text-sm font-semibold text-carus-green">Keep reading ↓</a>
+      </div>
+      <%= link_to waypoint_path, class: "block rounded-2xl border border-waypoint-steel/20 bg-waypoint-steel/5 p-6 transition hover:border-waypoint-steel/50" do %>
+        <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-waypoint-steel">
+          <span class="w-1.5 h-1.5 rounded-full bg-waypoint-steel"></span> For techs · Waypoint
+        </div>
+        <p class="mt-3 text-xl font-bold">I turn the wrench.</p>
+        <p class="mt-1 text-sm text-white/50">Quote → work → log → paid. The shop floor, organized.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-waypoint-steel">Enter Waypoint →</span>
+      <% end %>
+    </div>
+  </section>
 
   <%# Hero — the car is the protagonist %>
   <header class="relative overflow-hidden">

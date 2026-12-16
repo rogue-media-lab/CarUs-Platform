@@ -9,6 +9,15 @@
   --color-carus-text-muted: #FFFFFF4D;
   --color-carus-text-dim: #FFFFFF33;
 
+  /* Steel Bay — the Waypoint accent family. Deliberately outside the board's
+     status colors (green=my move, amber=waiting, gold=paid) so the brand
+     never collides with the work language. */
+  --color-waypoint-ink: #0B0E13;
+  --color-waypoint-panel: #121826;
+  --color-waypoint-steel: #57B3E5;
+  --color-waypoint-deep: #03537E;
+  --color-waypoint-border: #57B3E526;
+
   --font-montserrat: "Montserrat", sans-serif;
 }
 

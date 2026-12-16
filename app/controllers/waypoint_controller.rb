@@ -32,7 +32,11 @@ class WaypointController < ApplicationController
     }
   ].freeze
 
-  def index
+  # GET /waypoint — the Steel Bay landing, front door for techs.
+  def index; end
+
+  # GET /waypoint/demo — the Discord-look channel mockup that started it all.
+  def demo
     @active_thread = "brakes"
     @active_channel = "welcome-and-about"
   end
