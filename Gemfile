@@ -69,4 +69,4 @@ end
 
 gem "devise", "~> 5.0"
 
-gem "sqlite3", "~> 2.10", group: :development
+gem "sqlite3", "~> 2.11", group: :development
